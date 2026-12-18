@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleFocus — Calm Typography &amp; Intentional Friction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #000000;
+      --surface: #111113;
+      --tile: #18181b;
+      --border: #27272a;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f97316;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--fg); }
+
+    .hero {
+      padding: 4rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.45rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.45rem;
+      border-radius: 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: #ea580c;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #f97316; }
+
+    .btn-secondary {
+      background: var(--tile);
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: #3f3f46; }
+
+    .demo-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--tile);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { color: var(--fg); }
+    .pill.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #fff;
+    }
+
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .phone-bezel {
+      width: 312px;
+      height: 620px;
+      border-radius: 40px;
+      padding: 10px;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .phone-screen {
+      --p-bg: #000000;
+      --p-fg: #f4f4f5;
+      --p-muted: #a1a1aa;
+      --p-border: #27272a;
+      --p-tile: #18181b;
+      --p-accent: #f97316;
+      width: 100%;
+      height: 100%;
+      border-radius: 31px;
+      background: var(--p-bg);
+      color: var(--p-fg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.2s ease, color 0.2s ease;
+      user-select: none;
+    }
+
+    .phone-screen[data-theme="oled"] {
+      --p-bg: #000000; --p-fg: #F4F4F5; --p-muted: #A1A1AA; --p-border: #27272A; --p-tile: #18181B; --p-accent: #f97316;
+    }
+    .phone-screen[data-theme="graphite"] {
+      --p-bg: #20242B; --p-fg: #F1F5F9; --p-muted: #94A3B8; --p-border: #3B4554; --p-tile: #2C3440; --p-accent: #f97316;
+    }
+    .phone-screen[data-theme="matte"] {
+      --p-bg: #404040; --p-fg: #FFFFFF; --p-muted: #D4D4D4; --p-border: #525252; --p-tile: #4A4A4A; --p-accent: #fbbf24;
+    }
+    .phone-screen[data-theme="matte-light"] {
+      --p-bg: #D4D4D4; --p-fg: #000000; --p-muted: #404040; --p-border: #A3A3A3; --p-tile: #C9C9C9; --p-accent: #1d4ed8;
+    }
+    .phone-screen[data-theme="ps1"] {
+      --p-bg: #221F2E; --p-fg: #EEEAF7; --p-muted: #ACA4C4; --p-border: #443C63; --p-tile: #322E46; --p-accent: #34d399;
+    }
+    .phone-screen[data-theme="ps2"] {
+      --p-bg: #071226; --p-fg: #E8F1FF; --p-muted: #9AB4D9; --p-border: #1C3D6E; --p-tile: #102A52; --p-accent: #4F7DF3;
+    }
+
+    .p-statusbar {
+      padding: 10px 18px 6px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      color: var(--p-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .p-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--p-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .p-viewport {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p-home {
+      height: 100%;
+      padding: 8px 22px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p-battery-line {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .phone-screen[data-theme="matte-light"] .p-battery-line {
+      background: rgba(0, 0, 0, 0.16);
+    }
+    .p-battery-fill {
+      width: 82%;
+      height: 100%;
+      background: var(--p-fg);
+      border-radius: 999px;
+    }
+
+    .p-clock {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .p-clock .colon { color: var(--p-accent); }
+    .p-clock .ampm {
+      font-size: 12px;
+      color: var(--p-muted);
+      margin-left: 5px;
+      vertical-align: 9px;
+    }
+
+    .p-meta {
+      font-size: 11px;
+      color: var(--p-muted);
+      margin-top: 6px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .p-meta .mono { font-family: var(--font-mono); }
+
+    .p-intention {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 400;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .p-app-list {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .p-app-row {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      padding: 4px 0;
+      background: transparent;
+      border: none;
+      color: var(--p-fg);
+      text-align: left;
+      cursor: pointer;
+    }
+    .p-app-row span.usage {
+      font-size: 11px;
+      color: var(--p-muted);
+      font-family: var(--font-sans);
+    }
+
+    .p-icon-grid {
+      margin: auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 8px;
+    }
+
+    .p-grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--p-fg);
+    }
+
+    .p-grid-tile {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .p-cues {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--p-muted);
+      padding-top: 4px;
+    }
+    .p-cues button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .p-dock {
+      padding: 6px 26px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .p-dock-slot {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--p-fg);
+    }
+
+    .p-today {
+      height: 100%;
+      padding: 10px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .p-today-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .p-section-border {
+      border-top: 1px solid var(--p-border);
+      padding-top: 12px;
+    }
+    .p-task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    .p-checkbox {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--p-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-checkbox.checked {
+      background: var(--p-accent);
+      border-color: transparent;
+      color: #fff;
+    }
+    .p-agenda-row {
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 4px 0;
+    }
+
+    .p-drawer {
+      height: 100%;
+      padding: 6px 14px 8px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .p-search {
+      height: 38px;
+      border: 1px solid var(--p-border);
+      border-radius: 4px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--p-muted);
+    }
+    .p-drawer-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    .p-drawer-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 10px;
+      overflow: hidden;
+    }
+    .p-drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 38px;
+    }
+    .p-drawer-item .title { font-size: 14px; font-family: var(--font-display); }
+    .p-drawer-item .sub { font-size: 10.5px; color: var(--p-muted); }
+    .p-az-rail {
+      width: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 9px;
+      color: var(--p-muted);
+    }
+
+    .p-lock {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      color: #f4f4f5;
+      padding: 44px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .p-lock-clock {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-top: 6px;
+    }
+    .p-lock-alert {
+      border-bottom: 1px solid #18181b;
+      padding: 8px 0;
+    }
+    .p-lock-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .p-lock-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d4d4d8;
+    }
+    .p-lock-pill {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      color: #e4e4e7;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .p-home-bar {
+      width: 76px;
+      height: 3px;
+      border-radius: 999px;
+      background: #27272a;
+      margin: 14px auto 0;
+    }
+
+    section.block {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 2.25rem;
+    }
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .palette-swatches {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2.75rem;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          StyleFocus
+        </div>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#themes">Themes</a></li>
+          <li><a href="#web-os">Platforms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Android Launcher &amp; Installable Web OS</span>
+        <h1>Calm typography. <span>Intentional</span> friction.</h1>
+        <p class="lead">
+          StyleFocus replaces noisy app grids with quiet typography, a 2-slot thumb-zone dock, mindful breath delays, and built-in daily tools—designed identically for the browser and native Android.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#phone-screen">Try Interactive Preview</a>
+          <a class="btn btn-secondary" href="#features">See What's Inside</a>
+        </div>
+
+        <div class="demo-controls" aria-label="Interactive preview controls">
+          <div class="control-row">
+            <span class="control-label">Screen</span>
+            <div class="pill-group" id="screen-pills">
+              <button class="pill active" data-screen="home">Home</button>
+              <button class="pill" data-screen="today">Today</button>
+              <button class="pill" data-screen="drawer">Apps</button>
+              <button class="pill" data-screen="lock">Lock Screen</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Theme</span>
+            <div class="pill-group" id="theme-pills">
+              <button class="pill active" data-theme="oled">OLED</button>
+              <button class="pill" data-theme="graphite">Graphite</button>
+              <button class="pill" data-theme="matte">Matte</button>
+              <button class="pill" data-theme="matte-light">Matte Light</button>
+              <button class="pill" data-theme="ps1">PS1</button>
+              <button class="pill" data-theme="ps2">PS2</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Home Mode</span>
+            <div class="pill-group" id="mode-pills">
+              <button class="pill active" data-mode="minimal">Minimal List</button>
+              <button class="pill" data-mode="normal">Normal Grid</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-bezel">
+          <div class="phone-screen" id="phone-screen" data-theme="oled">
+            <div class="p-statusbar">
+              <button class="p-icon-btn" title="Focus Timer" aria-label="Focus Timer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+              </button>
+              <button class="p-icon-btn" title="OS Settings" aria-label="OS Settings">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div class="p-viewport" id="p-viewport"></div>
+
+            <div class="p-dock" id="p-dock">
+              <div class="p-dock-slot" title="Phone">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="p-dock-slot" title="Camera" style="color: var(--p-muted);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="block">
+      <div class="section-head">
+        <h2>Built around calm friction</h2>
+        <p>Every interaction in StyleFocus is designed to keep your attention deliberate.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">MindfulGate &amp; Breath Delay</span>
+          <h3>Pause up to 24h before opening</h3>
+          <p>Add preset (5s, 30s, 5m, 1h, 24h) or custom breath delays to distracting apps—guarded by your Emergency Passcode.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">LockScreen &amp; Digest</span>
+          <h3>Urgent alerts only</h3>
+          <p>Holds low-priority notifications in a quiet digest while keeping your clock, next calendar event, and quick Phone button at thumb reach.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Focus Mode &amp; MiniApps</span>
+          <h3>Essential tools built right in</h3>
+          <p>Notes, Focus timer with app-blocking or full Device Lock, Calendar, Reader, Soundscape, Weather, and Calculator live inside the shell.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="themes" class="block">
+      <div class="section-head">
+        <h2>Six palettes, tuned for low eye strain</h2>
+        <p>Switch between OLED black, Graphite, Matte (dark or light), and retro-inspired PS1 &amp; PS2 themes—plus optional grayscale mode.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Real Launcher Palettes</span>
+        <h3>Try them on the live phone preview above</h3>
+        <div class="palette-swatches">
+          <span class="swatch" style="background:#000000;color:#F4F4F5;">OLED #000000</span>
+          <span class="swatch" style="background:#20242B;color:#F1F5F9;">Graphite #20242B</span>
+          <span class="swatch" style="background:#404040;color:#FFFFFF;">Matte #404040</span>
+          <span class="swatch" style="background:#D4D4D4;color:#000000;">Matte Light #D4D4D4</span>
+          <span class="swatch" style="background:#221F2E;color:#EEEAF7;">PS1 #221F2E</span>
+          <span class="swatch" style="background:#071226;color:#E8F1FF;">PS2 #071226</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="web-os" class="block">
+      <div class="section-head">
+        <h2>Same calm design, two platforms</h2>
+        <p>Built as both an installable browser Web OS and a native Android launcher.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">Coming Soon</span>
+          <h3>StyleFocus Web OS</h3>
+          <p>Includes the Home, Today, and A–Z Drawer views, Studio companion panel, Focus Mode, and synced preferences via Google sign-in.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Coming Soon</span>
+          <h3>Native Android Launcher</h3>
+          <p>The exact same calm layout built natively with Kotlin and Jetpack Compose for Android's real HOME role—public downloads aren't open yet.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>StyleFocus — Calm typography &amp; intentional friction</span>
+    <span>Promo Preview</span>
+  </footer>
+
+  <script>
+    const phoneScreen = document.getElementById("phone-screen");
+    const viewport = document.getElementById("p-viewport");
+    const dock = document.getElementById("p-dock");
+
+    let currentScreen = "home";
+    let currentMode = "minimal";
+
+    const pinnedMinimalApps = [
+      { name: "Messages", usage: "8m" },
+      { name: "Notes", usage: "14m" },
+      { name: "Focus", usage: "" },
+      { name: "Reader", usage: "19m" },
+      { name: "Calendar", usage: "" },
+    ];
+
+    const gridApps = [
+      { name: "Phone", bg: "#059669", letter: "P" },
+      { name: "Messages", bg: "#0284c7", letter: "M" },
+      { name: "Notes", bg: "#f59e0b", letter: "N" },
+      { name: "Focus", bg: "#ea580c", letter: "F" },
+      { name: "Camera", bg: "#3f3f46", letter: "C" },
+      { name: "Audio", bg: "#7c3aed", letter: "A" },
+      { name: "Calendar", bg: "#e11d48", letter: "C" },
+      { name: "Calc", bg: "#4f46e5", letter: "+" },
+    ];
+
+    function renderScreen() {
+      dock.style.display = currentScreen === "lock" ? "none" : "flex";
+
+      if (currentScreen === "home") {
+        const listMarkup =
+          currentMode === "minimal"
+            ? `<div class="p-app-list">
+                ${pinnedMinimalApps
+                  .map(
+                    (a) =>
+                      `<button class="p-app-row" type="button">
+                        <span>${a.name}</span>
+                        ${a.usage ? `<span class="usage">${a.usage}</span>` : ""}
+                      </button>`
+                  )
+                  .join("")}
+              </div>`
+            : `<div class="p-icon-grid">
+                ${gridApps
+                  .map(
+                    (a) =>
+                      `<div class="p-grid-item">
+                        <div class="p-grid-tile" style="background:${a.bg};">${a.letter}</div>
+                        <span>${a.name}</span>
+                      </div>`
+                  )
+                  .join("")}
+              </div>`;
+
+        viewport.innerHTML = `
+          <div class="p-home">
+            <div>
+              <div class="p-battery-line"><div class="p-battery-fill"></div></div>
+              <div class="p-clock">09<span class="colon">:</span>41<span class="ampm">AM</span></div>
+              <div class="p-meta">
+                <span>Thu, Dec 18</span>
+                <span>·</span>
+                <span>16° Clear</span>
+                <span>·</span>
+                <span class="mono">41m in the last 24h</span>
+              </div>
+              ${
+                currentMode === "minimal"
+                  ? `<div class="p-intention">Finish writing before opening feeds.</div>`
+                  : ""
+              }
+            </div>
+            ${listMarkup}
+            <div class="p-cues">
+              <button type="button" onclick="setScreen('today')">Today</button>
+              <button type="button" onclick="setScreen('drawer')">Apps</button>
+            </div>
+          </div>
+        `;
+      } else if (currentScreen === "today") {
+        viewport.innerHTML = `
+          <div class="p-today">
+            <div class="p-today-head">
+              <div>
+                <div style="font-size:11px;color:var(--p-muted);">Today</div>
+                <div style="font-size:18px;font-family:var(--font-display);font-weight:500;">Daily Focus</div>
+              </div>
+              <div class="font-mono" style="font-size:11px;color:var(--p-muted);">41m used</div>
+            </div>
+            <div class="p-section-border">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:11px;color:var(--p-muted);">Intentions</span>
+                <span class="font-mono" style="font-size:10px;color:var(--p-muted);">Hold to remove</span>
+              </div>
+              <div class="p-task">
+                <span class="p-checkbox checked">✓</span>
+                <span style="text-decoration:line-through;color:var(--p-muted);">Morning walk without phone</span>
+              </div>
+              <div class="p-task">
+                <span class="p-checkbox"></span>
+                <span>Draft StyleFocus notes</span>
+              </div>
+              <div class="p-task">
+                <span class="p-checkbox"></span>
+                <span>Read 20 pages tonight</span>
+              </div>
+            </div>
+            <div class="p-section-border">
+              <div style="font-size:11px;color:var(--p-muted);margin-bottom:6px;">Next Up</div>
+              <div class="p-agenda-row">
+                <span class="font-mono" style="color:var(--p-muted);width:40px;">10:30</span>
+                <span>Deep work block</span>
+              </div>
+              <div class="p-agenda-row">
+                <span class="font-mono" style="color:var(--p-muted);width:40px;">14:00</span>
+                <span>Design review</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentScreen === "drawer") {
+        const items = [
+          { name: "Calculator", sub: "" },
+          { name: "Calendar", sub: "" },
+          { name: "Camera", sub: "" },
+          { name: "Focus", sub: "12m" },
+          { name: "Messages", sub: "5s Pause · 8m" },
+          { name: "Notes", sub: "14m" },
+          { name: "Reader", sub: "19m" },
+          { name: "Social Feed", sub: "30s Pause" },
+        ];
+        viewport.innerHTML = `
+          <div class="p-drawer">
+            <div class="p-search">
+              <span>Search apps...</span>
+              <span style="color:var(--p-accent);font-weight:500;">Visible</span>
+            </div>
+            <div class="p-drawer-body">
+              <div class="p-drawer-list">
+                ${items
+                  .map(
+                    (a) => `
+                  <div class="p-drawer-item">
+                    <div>
+                      <div class="title">${a.name}</div>
+                      ${a.sub ? `<div class="sub">${a.sub}</div>` : ""}
+                    </div>
+                    <span style="color:var(--p-muted);font-size:14px;">⋮</span>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+              <div class="p-az-rail">
+                <span>C</span><span>F</span><span>M</span><span>N</span><span>R</span><span>S</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentScreen === "lock") {
+        viewport.innerHTML = `
+          <div class="p-lock">
+            <div>
+              <div style="font-size:11px;color:#71717a;">Thursday, Dec 18</div>
+              <div class="p-lock-clock">09<span style="color:var(--p-accent);">:</span>41</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-top:8px;">Next · 10:30 Deep work block</div>
+            </div>
+            <div>
+              <div class="p-lock-alert">
+                <div style="font-size:10px;color:#71717a;">Messages · 2m ago</div>
+                <div style="font-size:13px;font-weight:500;margin-top:2px;">Alex</div>
+                <div style="font-size:11px;color:#a1a1aa;">Still on for coffee at noon?</div>
+              </div>
+              <div style="font-size:11px;color:#52525b;margin-top:10px;">
+                2 low-priority alerts held in digest
+              </div>
+            </div>
+            <div>
+              <div class="p-lock-bottom">
+                <div class="p-lock-circle" title="Phone">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <button class="p-lock-pill" type="button" onclick="setScreen('home')">
+                  Unlock
+                </button>
+              </div>
+              <div class="p-home-bar"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function setScreen(screen) {
+      currentScreen = screen;
+      document.querySelectorAll("#screen-pills .pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.screen === screen);
+      });
+      renderScreen();
+    }
+
+    document.getElementById("screen-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-screen]");
+      if (!btn) return;
+      setScreen(btn.dataset.screen);
+    });
+
+    document.getElementById("theme-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-theme]");
+      if (!btn) return;
+      phoneScreen.setAttribute("data-theme", btn.dataset.theme);
+      document.querySelectorAll("#theme-pills .pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    document.getElementById("mode-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mode]");
+      if (!btn) return;
+      currentMode = btn.dataset.mode;
+      document.querySelectorAll("#mode-pills .pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (currentScreen !== "home") setScreen("home");
+      else renderScreen();
+    });
+
+    renderScreen();
+  </script>
+</body>
+</html>
