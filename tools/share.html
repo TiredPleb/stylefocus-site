@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Source of preview.png, the 1200x630 picture shown when the site is shared. See tools/README.md. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StyleFocus share picture</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../phone.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #f4f4f5; font-family: 'Plus Jakarta Sans', sans-serif; background: radial-gradient(circle at 70% 40%, #1b1f27 0%, #0e1013 52%, #08090a 100%); -webkit-font-smoothing: antialiased; }
+    .title { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); }
+    .version { display: flex; align-items: center; gap: 13px; font-size: 25px; font-weight: 500; letter-spacing: -0.01em; color: #a1a1aa; margin-bottom: 22px; }
+    .version i { width: 13px; height: 13px; border-radius: 50%; background: #f97316; }
+    h1 { font-size: 64px; line-height: 1.09; font-weight: 700; letter-spacing: -0.04em; white-space: nowrap; }
+    .host { position: absolute; width: 248px; }
+    #focus { left: 404px; top: 72px; }
+    #home { left: 664px; top: 46px; }
+    #minimal { left: 924px; top: 72px; }
+  </style>
+</head>
+<body>
+  <div class="title">
+    <div class="version"><i></i>StyleFocus 1.12</div>
+    <h1>Attention<br />is a choice.</h1>
+  </div>
+  <div class="host" id="focus"></div>
+  <div class="host" id="home"></div>
+  <div class="host" id="minimal"></div>
+  <script src="../phone.js"></script>
+  <script>
+    // A fixed time, so a new picture only differs when the design does.
+    const fixedNow = new Date(2026, 11, 24, 18, 25).getTime();
+    const picture = (id, options) => createPhone(document.getElementById(id), { live: false, theme: "obsidian", accent: "orange", fixedNow, ...options });
+    picture("home", { label: "Home", clockStyle: "editorial", use24Hour: false, batteryDisplay: "normal", battery: 76 });
+    picture("focus", { label: "Focus", mainPage: "focus", clockStyle: "words", batteryDisplay: "line-below", focusApps: ["Instagram", "Calendar", "", ""], blocked: ["Instagram", "X"], battery: 76, focusLeft: 25 });
+    picture("minimal", { label: "Minimal", intention: "Deep work first", grayscale: true, showIcons: false, typo: "retro", clockStyle: "editorial", use24Hour: true, batteryDisplay: "line-below", battery: 76 });
+  </script>
+</body>
+</html>

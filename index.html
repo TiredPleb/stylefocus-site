@@ -2,730 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleFocus 1.11 — Attention is a choice.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StyleFocus 1.12 — Attention is a choice.</title>
+  <meta name="description" content="A calm home screen for Android, in the mood you choose." />
+  <meta name="theme-color" content="#0b0c0e" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tiredpleb.github.io/stylefocus-site/" />
-  <meta property="og:title" content="StyleFocus 1.11 — Attention is a choice." />
-  <meta property="og:description" content="A distraction-free Android launcher and web OS built around calm typography, intentional friction, and thumb-first ergonomics." />
-  <meta property="og:image" content="https://tiredpleb.github.io/stylefocus-site/preview.png?v=6" />
+  <meta property="og:title" content="StyleFocus 1.12 — Attention is a choice." />
+  <meta property="og:description" content="A calm home screen for Android, in the mood you choose." />
+  <meta property="og:image" content="https://tiredpleb.github.io/stylefocus-site/preview.png?v=112" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Three phones running StyleFocus: the standard home screen, the Focus page and a black and white minimal setup." />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="StyleFocus 1.11 — Attention is a choice." />
-  <meta name="twitter:description" content="A distraction-free Android launcher and web OS built around calm typography, intentional friction, and thumb-first ergonomics." />
-  <meta name="twitter:image" content="https://tiredpleb.github.io/stylefocus-site/preview.png?v=6" />
+  <meta name="twitter:title" content="StyleFocus 1.12 — Attention is a choice." />
+  <meta name="twitter:description" content="A calm home screen for Android, in the mood you choose." />
+  <meta name="twitter:image" content="https://tiredpleb.github.io/stylefocus-site/preview.png?v=112" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-sans: 'DM Sans', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      --bg: #0c0d0f; --surface: #141619; --tile: #1c1f24;
-      --border: #272a30; --fg: #f4f4f5; --muted: #9ca3af; --accent: #f97316;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); background: radial-gradient(circle at 75% 25%, #191c22 0%, #0b0c0e 58%, #070809 100%); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    h1, h2, h3, .font-display { font-family: var(--font-display); }
-    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
-
-    header { position: sticky; top: 0; z-index: 30; background: rgba(11, 12, 14, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-    .brand { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.55rem; }
-    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; font-size: 0.9rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--fg); }
-
-    .hero { padding: 4rem 0 4.5rem; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.78rem; color: #a1a1aa; background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.35rem; }
-    h1 { font-size: clamp(2.5rem, 4.8vw, 3.7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; margin-bottom: 1.2rem; }
-    .lead { font-size: 1.05rem; color: var(--muted); max-width: 48ch; margin-bottom: 2rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.45rem; border-radius: 0.75rem; font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease; }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: #f4f4f5; color: #09090b; font-weight: 600; }
-    .btn-primary:hover { background: #ffffff; }
-    .btn-secondary { background: var(--tile); color: var(--fg); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: #3f3f46; }
-
-    .demo-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
-    .control-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
-    .control-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .pill { border: 1px solid var(--border); background: var(--tile); color: var(--muted); font-family: var(--font-sans); font-size: 0.76rem; padding: 0.3rem 0.65rem; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
-    .pill:hover { color: var(--fg); }
-    .pill.active { background: #f4f4f5; border-color: #f4f4f5; color: #09090b; font-weight: 500; }
-
-    .phone-stage { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
-    .phone-hint { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); opacity: 0.8; }
-    .phone-chassis { position: relative; width: 322px; height: 660px; border-radius: 44px; padding: 4px; background: linear-gradient(145deg, #d4d4d8 0%, #71717a 28%, #52525b 65%, #a1a1aa 100%); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
-    .phone-chassis::before { content: ""; position: absolute; right: -3px; top: 132px; width: 3px; height: 76px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #a1a1aa, #52525b); }
-    .phone-chassis::after { content: ""; position: absolute; right: -3px; top: 232px; width: 3px; height: 44px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #a1a1aa, #52525b); }
-    .phone-bezel { width: 100%; height: 100%; border-radius: 40px; padding: 7px; background: #09090b; }
-
-    .phone-screen {
-      --p-bg: #000000; --p-fg: #f4f4f5; --p-muted: #a1a1aa; --p-border: #27272a; --p-tile: #18181b;
-      --p-accent: #f97316; --p-on: #111111; --p-sheet: #121214; --p-font: var(--font-display); --p-weight: 400;
-      width: 100%; height: 100%; border-radius: 34px; background: var(--p-bg); color: var(--p-fg);
-      display: flex; flex-direction: column; overflow: hidden; position: relative; transition: background 0.2s ease, color 0.2s ease, filter 0.2s ease; user-select: none;
-    }
-    .phone-screen.grayscale { filter: grayscale(1); }
-    .phone-screen[data-theme="obsidian"] { --p-bg: #000000; --p-fg: #F4F4F5; --p-muted: #A1A1AA; --p-border: #27272A; --p-tile: #18181B; --p-sheet: #121214; }
-    .phone-screen[data-theme="graphite"] { --p-bg: #20242B; --p-fg: #F1F5F9; --p-muted: #A3B1C4; --p-border: #3B4554; --p-tile: #2C3440; --p-sheet: #272D36; }
-    .phone-screen[data-theme="matte"] { --p-bg: #404040; --p-fg: #FFFFFF; --p-muted: #D4D4D4; --p-border: #5E5E5E; --p-tile: #4F4F4F; --p-sheet: #383838; }
-    .phone-screen[data-theme="ps2"] { --p-bg: #071226; --p-fg: #E8F1FF; --p-muted: #9AB4D9; --p-border: #1C3D6E; --p-tile: #102A52; --p-sheet: #0C1D3B; }
-    .phone-screen[data-theme="ps1"] { --p-bg: #221F2E; --p-fg: #EEEAF7; --p-muted: #ACA4C4; --p-border: #443C63; --p-tile: #322E46; --p-sheet: #2A2639; }
-    .phone-screen[data-accent="orange"] { --p-accent: #f97316; --p-on: #111111; }
-    .phone-screen[data-accent="ps2_blue"] { --p-accent: #6B93FF; --p-on: #0A1020; }
-    .phone-screen[data-accent="amber"] { --p-accent: #fbbf24; --p-on: #111111; }
-    .phone-screen[data-accent="sage"] { --p-accent: #34d399; --p-on: #06281B; }
-    .phone-screen[data-typo="clean"] { --p-font: var(--font-display); --p-weight: 400; }
-    .phone-screen[data-typo="readable"] { --p-font: var(--font-sans); --p-weight: 500; }
-    .phone-screen[data-typo="retro"] { --p-font: var(--font-mono); --p-weight: 400; }
-    .phone-screen[data-typo="bold"] { --p-font: var(--font-display); --p-weight: 700; }
-
-    .p-top { padding: 12px 16px 4px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; flex-shrink: 0; z-index: 20; }
-    .p-camera-hole { width: 11px; height: 11px; border-radius: 50%; background: #0a0a0c; border: 1.5px solid #27272a; box-shadow: inset 0 0 3px #1e293b; justify-self: center; }
-    .p-top-actions { justify-self: end; display: flex; align-items: center; gap: 4px; color: var(--p-muted); }
-    .p-batt-pct { font-size: 10.5px; color: var(--p-muted); margin-right: 2px; }
-    .p-icon-btn { min-width: 28px; height: 28px; padding: 0 4px; border-radius: 999px; border: none; background: transparent; color: var(--p-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
-    .p-icon-btn:hover, .p-icon-btn.active { color: var(--p-fg); background: rgba(128, 128, 128, 0.18); }
-
-    .p-screen-body { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; }
-    .p-viewport { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
-
-    .p-viewport { touch-action: pan-y; }
-    .p-home { min-height: 100%; padding: 14px 22px 10px; display: flex; flex-direction: column; gap: 12px; }
-    .p-home.centered, .p-home.centered .p-chrome { align-items: center; text-align: center; }
-    .p-chrome { width: 100%; flex-shrink: 0; }
-    .p-battery-line { width: 100%; height: 2.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); overflow: hidden; margin: 7px 0; }
-    .p-battery-fill { width: 76%; height: 100%; background: var(--p-fg); border-radius: 999px; }
-
-    .p-clock { font-family: var(--p-font); font-size: 50px; font-weight: var(--p-weight); line-height: 1; letter-spacing: -0.025em; }
-    .p-clock.split { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
-    .p-clock.words { font-size: 33px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; }
-    .phone-screen[data-typo="retro"] .p-clock.words { font-size: 27px; letter-spacing: -0.05em; }
-    .p-clock .accent, .p-lock-clock .accent { color: var(--p-accent); }
-    .p-clock .ampm { font-size: 12px; color: var(--p-muted); margin-left: 4px; font-weight: 400; }
-
-    .p-meta { font-size: 11px; color: var(--p-muted); margin-top: 6px; letter-spacing: -0.01em; }
-    .p-note { margin-top: 6px; color: var(--p-fg); font-family: var(--p-font); font-size: 12.5px; }
-
-    .p-app-list { margin: auto 0; display: flex; flex-direction: column; gap: 4px; width: 100%; }
-    .p-app-list.tight { margin: 0; }
-    .p-app-row { min-height: 42px; width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: var(--p-font); font-size: 18px; font-weight: var(--p-weight); padding: 4px 0; background: transparent; border: none; color: var(--p-fg); text-align: left; cursor: pointer; transition: opacity 0.12s ease, transform 0.12s ease; }
-    .p-home.centered .p-app-row { justify-content: center; }
-    .p-app-row:hover { opacity: 0.78; }
-    .p-app-row:active { transform: translateX(3px); }
-    .p-app-left { display: flex; align-items: center; gap: 13px; }
-    .p-app-icon { width: 27px; height: 27px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-    .p-app-usage { font-family: var(--font-mono); font-size: 11px; color: var(--p-muted); }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-    .p-icon-grid { margin: auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; width: 100%; }
-    .p-grid-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: var(--p-font); font-size: 10.5px; color: var(--p-fg); background: transparent; border: none; cursor: pointer; }
-    .p-grid-tile { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
-
-    .p-dock { padding: 6px 30px 8px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-    .p-dock-btn { width: 40px; height: 40px; border: none; background: transparent; color: var(--p-fg); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.12s ease; }
-    .p-dock-btn:active { transform: scale(0.92); }
-
-    .p-navbar { height: 36px; padding: 0 46px 6px; display: flex; align-items: center; justify-content: space-between; color: var(--p-muted); flex-shrink: 0; z-index: 45; background: transparent; }
-    .p-navbar.sheet-open { background: var(--p-sheet); }
-    .p-nav-btn { width: 44px; height: 28px; border: none; background: transparent; color: var(--p-muted); display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; transition: color 0.12s ease, background 0.12s ease, transform 0.1s ease; }
-    .p-nav-btn:hover { color: var(--p-fg); background: rgba(128, 128, 128, 0.15); }
-    .p-nav-btn:active { transform: scale(0.9); }
-
-    .p-sheet-backdrop { position: absolute; inset: 0; z-index: 35; background: rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; justify-content: flex-end; }
-    .p-sheet-dismiss-area { flex: 1; min-height: 92px; cursor: pointer; }
-    .p-sheet { background: var(--p-sheet); color: var(--p-fg); border-radius: 22px 22px 0 0; height: 66%; padding: 0 13px; display: flex; flex-direction: column; overflow: hidden; }
-    .p-sheet-handle { width: 100%; height: 22px; border: none; background: transparent; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .p-sheet-handle::before { content: ""; width: 32px; height: 3px; border-radius: 999px; background: var(--p-muted); opacity: 0.5; }
-    .p-sheet-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--p-border); flex-shrink: 0; }
-    .p-sheet-tab { background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--p-muted); font-family: var(--font-sans); font-size: 11.5px; line-height: 1.15; min-height: 36px; padding: 3px 2px; cursor: pointer; }
-    .p-sheet-tab.active { color: var(--p-fg); font-weight: 600; border-bottom-color: var(--p-accent); }
-    .p-sheet-scroll { flex: 1; overflow-y: auto; padding: 11px 0 14px; display: flex; flex-direction: column; gap: 11px; }
-    .p-sec-cap { font-family: var(--font-sans); font-size: 9.5px; letter-spacing: 0.07em; color: var(--p-muted); text-transform: uppercase; margin-bottom: 5px; }
-    .p-hint { font-size: 10.5px; line-height: 1.35; color: var(--p-muted); margin-top: 4px; }
-    .p-sheet-scroll > .p-hint { margin-top: -7px; }
-    .p-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .p-pair.mid { align-items: center; }
-    .p-pair.mid .p-sec-cap { margin: 0; }
-    .p-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; align-items: center; }
-    .p-opts { display: grid; gap: 4px; }
-    .p-opts + .p-opts { margin-top: 4px; }
-    .p-chip { min-width: 0; min-height: 30px; border: 1px solid var(--p-border); background: transparent; color: var(--p-muted); font-family: var(--font-sans); font-size: 10.5px; font-weight: 500; padding: 4px 2px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: background 0.12s ease, color 0.12s ease; }
-    .p-chip.active { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-on); font-weight: 600; }
-    .p-switch-row { width: 100%; min-height: 32px; border: none; background: transparent; color: var(--p-fg); font-family: var(--font-sans); font-size: 11px; line-height: 1.2; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 5px; cursor: pointer; }
-    .p-real-switch { flex-shrink: 0; width: 28px; height: 16px; border-radius: 999px; border: 1px solid var(--p-muted); position: relative; transition: background 0.15s ease; }
-    .p-real-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--p-muted); transition: transform 0.15s ease; }
-    .p-real-switch.on { background: var(--p-accent); border-color: var(--p-accent); }
-    .p-real-switch.on::after { background: var(--p-on); transform: translateX(12px); }
-    .p-pick { width: 100%; min-width: 0; border: 1px solid var(--p-border); background: transparent; color: var(--p-fg); border-radius: 8px; padding: 4px 8px; text-align: left; font-family: var(--font-sans); font-size: 11px; line-height: 1.3; cursor: pointer; }
-    .p-pick small { display: block; font-size: 9px; color: var(--p-muted); }
-    .p-pick span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .p-menu-wrap { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; padding: 0 13px 16px; }
-    .p-menu { width: 100%; max-height: 50%; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; background: var(--p-tile); border: 1px solid var(--p-border); border-radius: 13px; padding: 5px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
-    .p-menu button { min-height: 35px; border: none; background: transparent; color: var(--p-fg); font-family: var(--font-sans); font-size: 12px; text-align: left; padding: 0 9px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .p-menu button:hover { background: rgba(128, 128, 128, 0.16); }
-    .p-menu button.on { color: var(--p-accent); }
-    .p-pin-row { display: flex; gap: 7px; }
-    .p-pin-input { flex: 1; min-width: 0; height: 36px; border-radius: 8px; border: 1px solid var(--p-border); background: transparent; color: var(--p-fg); padding: 0 10px; font-size: 12px; outline: none; }
-    .p-pin-save { height: 36px; padding: 0 15px; border-radius: 8px; border: none; background: var(--p-accent); color: var(--p-on); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .p-link-row { min-height: 34px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; border-bottom: 1px solid var(--p-border); }
-    .p-link-row .ok { color: #34d399; font-size: 10.5px; }
-
-    .p-focus-head span { display: block; font-size: 11px; color: var(--p-muted); }
-    .p-focus-head strong { font-family: var(--p-font); font-size: 18px; font-weight: 500; line-height: 1.3; }
-    .p-widget { border-top: 1px solid var(--p-border); padding-top: 10px; }
-    .p-widget-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--p-muted); margin-bottom: 4px; }
-    .p-widget-head .font-mono { font-size: 9px; }
-    .p-task-row { display: flex; align-items: center; gap: 7px; min-height: 38px; }
-    .p-task { flex: 1; min-width: 0; min-height: 34px; background: transparent; border: none; color: var(--p-fg); font-family: var(--font-sans); font-size: 12.5px; line-height: 1.25; text-align: left; display: flex; align-items: center; gap: 9px; cursor: pointer; -webkit-touch-callout: none; }
-    .p-task .done { text-decoration: line-through; color: var(--p-muted); }
-    .p-checkbox { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--p-muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .p-checkbox.checked { background: var(--p-accent); border-color: transparent; color: var(--p-on); }
-    .p-soft { width: 30px; height: 30px; flex-shrink: 0; border: none; border-radius: 9px; background: var(--p-tile); color: var(--p-fg); font-family: var(--font-sans); font-size: 10.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-    .p-soft.wide { width: auto; padding: 0 9px; }
-    .p-add input { flex: 1; min-width: 0; height: 30px; border: none; border-radius: 9px; background: var(--p-tile); color: var(--p-fg); font-family: var(--font-sans); font-size: 12px; padding: 0 10px; outline: none; }
-    .p-task-menu { background: var(--p-tile); border: 1px solid var(--p-border); border-radius: 11px; padding: 4px; margin: 2px 0 4px; }
-    .p-task-menu button { display: block; width: 100%; min-height: 32px; border: none; background: transparent; color: var(--p-fg); font-family: var(--font-sans); font-size: 12px; text-align: left; padding: 0 9px; cursor: pointer; }
-    .p-undo { min-height: 38px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--p-muted); }
-    .p-undo button { border: none; background: transparent; color: var(--p-accent); font: inherit; font-weight: 600; min-height: 32px; padding: 0 6px; cursor: pointer; }
-    .p-pad { width: 100%; height: 58px; resize: none; border: none; border-radius: 11px; background: var(--p-tile); color: var(--p-fg); font-family: var(--font-sans); font-size: 12.5px; padding: 8px 10px; outline: none; }
-    .p-pad-row { display: flex; gap: 6px; margin-top: 7px; }
-    .p-toast { position: absolute; left: 50%; bottom: 92px; transform: translate(-50%, 8px); z-index: 60; width: max-content; max-width: 84%; background: var(--p-fg); color: var(--p-bg); font-size: 11.5px; font-weight: 500; line-height: 1.3; text-align: center; padding: 8px 13px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; }
-    .p-toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-    .p-drawer { height: 100%; padding: 10px 14px 8px 20px; display: flex; flex-direction: column; gap: 10px; }
-    .p-search { height: 38px; border: 1px solid var(--p-border); border-radius: 6px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--p-muted); }
-    .p-search input { background: transparent; border: none; color: var(--p-fg); font: inherit; outline: none; width: 100%; }
-    .p-drawer-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; }
-    .p-drawer-item { width: 100%; background: transparent; border: none; color: var(--p-fg); display: flex; align-items: center; gap: 11px; min-height: 42px; flex-shrink: 0; text-align: left; cursor: pointer; }
-    .p-drawer-item:hover { opacity: 0.78; }
-    .p-drawer-item .title { display: block; font-size: 14px; font-family: var(--p-font); font-weight: var(--p-weight); line-height: 1.25; }
-    .p-drawer-item .sub { display: block; font-size: 10.5px; line-height: 1.2; color: var(--p-muted); }
-    .p-empty { font-size: 12px; color: var(--p-muted); text-align: center; padding: 24px 0; }
-
-    .p-overlay { height: 100%; padding: 12px 20px 14px; display: flex; flex-direction: column; gap: 12px; }
-    .p-ov-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--p-border); flex-shrink: 0; }
-    .p-ov-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
-    .p-ov-close { border: none; background: transparent; color: var(--p-muted); font-size: 12px; cursor: pointer; padding: 4px 6px; }
-    .p-overlay.between { justify-content: space-between; }
-    .p-ov-mid { text-align: center; margin: auto 0; display: flex; flex-direction: column; gap: 11px; }
-    .p-ov-mid strong { font-family: var(--p-font); font-size: 17px; font-weight: 500; line-height: 1.3; }
-    .p-ov-mid p { font-size: 12px; color: var(--p-muted); max-width: 27ch; margin: 0 auto; }
-    .p-ov-tag { font-size: 11px; color: var(--p-accent); }
-    .p-ov-big { font-family: var(--p-font); font-size: 50px; font-weight: 300; line-height: 1; }
-    .p-ov-actions { display: flex; flex-direction: column; gap: 8px; }
-    .p-recent { border: 1px solid var(--p-border); background: var(--p-tile); color: var(--p-fg); border-radius: 12px; padding: 11px 13px; font-family: var(--font-sans); text-align: left; cursor: pointer; }
-    .p-recent strong { display: block; font-size: 12.5px; font-weight: 600; }
-    .p-recent span { font-size: 11px; color: var(--p-muted); }
-    .p-action-btn { width: 100%; padding: 11px 14px; border-radius: 10px; border: none; background: var(--p-fg); color: var(--p-bg); font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .p-action-ghost { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--p-border); background: transparent; color: var(--p-muted); font-size: 12px; cursor: pointer; }
-
-    .p-lock { position: absolute; inset: 0; background: #000000; color: #f4f4f5; padding: 48px 24px 22px; display: flex; flex-direction: column; justify-content: space-between; z-index: 50; }
-    .p-lock-clock { font-family: var(--p-font); font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; margin-top: 6px; }
-    .p-lock-clock.words { font-size: 35px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
-    .phone-screen[data-typo="retro"] .p-lock-clock.words { font-size: 27px; letter-spacing: -0.05em; }
-    .p-lock-date, .p-lock-held { font-size: 11px; color: #8b8b94; }
-    .p-lock-next { font-size: 11px; color: #a1a1aa; margin-top: 8px; }
-    .p-lock-held { margin-top: 10px; }
-    .p-lock-alert small { display: block; font-size: 10px; color: #8b8b94; }
-    .p-lock-alert strong { display: block; font-size: 13px; font-weight: 500; }
-    .p-lock-alert span { font-size: 11px; color: #a1a1aa; }
-    .p-lock-alert { border-bottom: 1px solid #18181b; padding: 8px 0; }
-    .p-lock-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .p-lock-circle { width: 38px; height: 38px; border-radius: 999px; background: #18181b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; color: #d4d4d8; cursor: pointer; }
-    .p-lock-pill { height: 38px; padding: 0 18px; border-radius: 999px; background: #18181b; border: 1px solid #27272a; color: #e4e4e7; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .p-home-bar { width: 76px; height: 3px; border-radius: 999px; background: #27272a; margin: 14px auto 0; }
-
-    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 1.25rem; }
-    .shot-frame { border-radius: 26px; padding: 5px; background: linear-gradient(145deg, #a1a1aa 0%, #52525b 35%, #3f3f46 70%, #71717a 100%); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55); }
-    .shot-frame img { display: block; width: 100%; height: auto; border-radius: 21px; }
-    .shots figcaption { margin-top: 1rem; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
-    .shots figcaption strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--fg); margin-bottom: 0.15rem; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    section.block { padding: 4rem 0; border-top: 1px solid var(--border); }
-    .section-head { margin-bottom: 2.25rem; }
-    .section-head h2 { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 0.45rem; }
-    .section-head p { color: var(--muted); max-width: 58ch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
-    .card-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 0.55rem; display: block; }
-    .card h3 { font-size: 1.12rem; font-weight: 500; margin-bottom: 0.45rem; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .palette-swatches { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
-    .swatch { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.28rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); }
-    footer { border-top: 1px solid var(--border); padding: 2.25rem 0; color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-
-    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding-top: 2.75rem; } .nav-links { display: none; } .shots { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 380px) { .container { padding: 0 1rem; } .phone-chassis { width: 100%; max-width: 322px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css?v=112" />
+  <link rel="stylesheet" href="phone.css?v=112" />
 </head>
 <body>
   <header>
-    <div class="container">
-      <nav>
-        <div class="brand"><span class="brand-dot" aria-hidden="true"></span>StyleFocus</div>
-        <ul class="nav-links">
-          <li><a href="#new">New in 1.11</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#themes">Themes</a></li>
-          <li><a href="#web-os">Platforms</a></li>
-        </ul>
-      </nav>
-    </div>
+    <nav class="container">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>StyleFocus</a>
+      <ul class="nav-links">
+        <li><a href="#moods">Moods</a></li>
+        <li><a href="#does">What it does</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <section class="hero">
-      <div>
-        <span class="eyebrow">StyleFocus 1.11 · Android Launcher &amp; Web OS</span>
-        <h1>Attention is a choice.</h1>
-        <p class="lead">Built around calm typography, intentional friction, and thumb-first ergonomics—replacing noisy app grids with a quiet home page, short pauses before distracting apps, and the few tools you need each day.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#phone-screen">Try Interactive Preview</a>
-          <a class="btn btn-secondary" href="#new">See What's New</a>
-        </div>
+      <div class="intro">
+        <span class="eyebrow">StyleFocus 1.12 · Android Launcher</span>
+        <h1>Attention <span>is a choice.</span></h1>
+      </div>
 
-        <div class="demo-controls" aria-label="Interactive preview controls">
-          <div class="control-row">
-            <span class="control-label">Main page</span>
-            <div class="pill-group" id="main-pills">
-              <button class="pill active" type="button" data-main="style">Style</button>
-              <button class="pill" type="button" data-main="focus">Focus</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <span class="control-label">Screen</span>
-            <div class="pill-group" id="screen-pills">
-              <button class="pill" type="button" data-screen="left">Focus</button>
-              <button class="pill active" type="button" data-screen="home">Home</button>
-              <button class="pill" type="button" data-screen="drawer">Apps</button>
-              <button class="pill" type="button" data-screen="lock">Lock</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <span class="control-label">Clock</span>
-            <div class="pill-group" id="clock-pills">
-              <button class="pill active" type="button" data-clock="words">Words</button>
-              <button class="pill" type="button" data-clock="editorial">Editorial</button>
-              <button class="pill" type="button" data-clock="split">Split</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <span class="control-label">Theme</span>
-            <div class="pill-group" id="theme-pills">
-              <button class="pill active" type="button" data-theme="obsidian">Obsidian</button>
-              <button class="pill" type="button" data-theme="graphite">Graphite</button>
-              <button class="pill" type="button" data-theme="matte">Matte</button>
-              <button class="pill" type="button" data-theme="ps2">PS2</button>
-              <button class="pill" type="button" data-theme="ps1">PS1</button>
-            </div>
+      <div class="phones" id="phones" role="group" aria-label="Three live phones">
+        <div class="unit" data-phone="focus"><div class="phone-host"></div><span class="unit-name">Focus</span></div>
+        <div class="unit" data-phone="home"><div class="phone-host"></div><span class="unit-name">Home</span></div>
+        <div class="unit" data-phone="minimal"><div class="phone-host"></div><span class="unit-name">Minimal</span></div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="shuffle" type="button">Change the mood</button>
+        <a class="btn btn-secondary" href="#moods">All moods</a>
+      </div>
+
+      <div class="demo-controls" role="group" aria-label="Change the selected phone">
+        <div class="control-row">
+          <span class="control-label">Phone</span>
+          <div class="pill-group" id="phone-tabs">
+            <button class="pill" type="button" data-phone="focus">Focus</button>
+            <button class="pill" type="button" data-phone="home">Home</button>
+            <button class="pill" type="button" data-phone="minimal">Minimal</button>
           </div>
         </div>
-      </div>
-
-      <div class="phone-stage">
-        <div class="phone-chassis">
-          <div class="phone-bezel">
-            <div class="phone-screen" id="phone-screen" data-theme="obsidian" data-accent="orange" data-typo="clean">
-              <div class="p-top">
-                <span></span>
-                <div class="p-camera-hole" aria-hidden="true"></div>
-                <div class="p-top-actions">
-                  <span class="p-batt-pct" id="p-batt-pct" hidden>76%</span>
-                  <button class="p-icon-btn" id="btn-focus" type="button" title="Focus Timer" aria-label="Focus Timer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
-                  </button>
-                  <button class="p-icon-btn" id="btn-settings" type="button" title="StyleFocus Settings" aria-label="StyleFocus Settings">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="p-screen-body">
-                <div class="p-viewport no-scrollbar" id="p-viewport"></div>
-                <div class="p-dock" id="p-dock"></div>
-                <div id="p-sheet-host"></div>
-              </div>
-              <div class="p-toast" id="p-toast" role="status"></div>
-
-              <div class="p-navbar" id="p-navbar">
-                <button class="p-nav-btn" id="nav-recents" type="button" title="Switch Screen" aria-label="Switch Screen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="5" x2="6" y2="19"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="18" y1="5" x2="18" y2="19"/></svg></button>
-                <button class="p-nav-btn" id="nav-home" type="button" title="Home" aria-label="Home"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="14" height="14" rx="4"/></svg></button>
-                <button class="p-nav-btn" id="nav-back" type="button" title="Back" aria-label="Back"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-              </div>
-            </div>
+        <div class="control-row">
+          <span class="control-label">Theme</span>
+          <div class="pill-group" data-control="theme">
+            <button class="swatch" type="button" data-value="obsidian" aria-label="Obsidian" title="Obsidian" style="--c:#000000;--r:#52525b"></button>
+            <button class="swatch" type="button" data-value="graphite" aria-label="Graphite" title="Graphite" style="--c:#2b323d;--r:#5b6a80"></button>
+            <button class="swatch" type="button" data-value="matte" aria-label="Matte" title="Matte" style="--c:#565656;--r:#8a8a8a"></button>
+            <button class="swatch" type="button" data-value="ps2" aria-label="PS2" title="PS2" style="--c:#0b2350;--r:#2f62ad"></button>
+            <button class="swatch" type="button" data-value="ps1" aria-label="PS1" title="PS1" style="--c:#3b3457;--r:#6c60a0"></button>
           </div>
         </div>
-        <span class="phone-hint">Swipe the pages, tick an intention, open the settings gear</span>
-      </div>
-    </section>
-
-    <section id="new" class="block">
-      <div class="section-head">
-        <h2>New in 1.11</h2>
-        <p>Real screens from StyleFocus 1.11, with demo content.</p>
-      </div>
-      <div class="shots">
-        <figure><div class="shot-frame"><img src="shots/style.webp" width="780" height="1600" loading="lazy" alt="Style as the main page: the clock reads One Fifteen above four apps." /></div><figcaption><strong>A clock in words</strong>1:15 reads One Fifteen. Editorial and Split are still there.</figcaption></figure>
-        <figure><div class="shot-frame"><img src="shots/focus.webp" width="780" height="1600" loading="lazy" alt="Focus as the main page: clock, two apps, a list of intentions and the scratchpad." /></div><figcaption><strong>Focus as your home</strong>Pick Style or Focus as the main page. Your clock, intentions and scratchpad in one place.</figcaption></figure>
-        <figure><div class="shot-frame"><img src="shots/display.webp" width="780" height="1600" loading="lazy" alt="Display settings in the PS1 theme with an amber accent, options side by side." /></div><figcaption><strong>Tighter settings</strong>Four tabs with options side by side. See the page change as you tap.</figcaption></figure>
-        <figure><div class="shot-frame"><img src="shots/menu.webp" width="780" height="1600" loading="lazy" alt="Choosing a dock app from a two-column menu in the Graphite theme." /></div><figcaption><strong>Half-height app menus</strong>Two columns, so picking an app never takes over the screen.</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="features" class="block">
-      <div class="section-head">
-        <h2>Built around calm friction</h2>
-        <p>Every interaction in StyleFocus is designed to keep your attention deliberate.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card"><span class="card-tag">MindfulGate &amp; App Delay</span><h3>Pause up to 24h before opening</h3><p>Add a preset delay (5s, 30s, 5m, 1h, 24h) or your own to distracting apps, guarded by your Emergency Passcode.</p></article>
-        <article class="card"><span class="card-tag">Lock Screen &amp; Digest</span><h3>Urgent alerts only</h3><p>Holds low-priority notifications in a quiet digest while keeping your clock, next calendar event, and quick Phone button at thumb reach.</p></article>
-        <article class="card"><span class="card-tag">Intentions &amp; Google Tasks · Beta</span><h3>One short list, both places</h3><p>Tick a task on your home page or in Google Tasks and both keep up. Hold to remove, with a few seconds to undo.</p></article>
-        <article class="card"><span class="card-tag">Scratchpad</span><h3>Turn a line into an event</h3><p>&ldquo;Dentist tomorrow 15:30&rdquo; becomes a calendar event. Share a note, speak it, or send it to your AI app.</p></article>
-        <article class="card"><span class="card-tag">Calendar</span><h3>Works with yours</h3><p>Tap a day to add an event, and choose where it goes: StyleFocus, Google or Outlook.</p></article>
-        <article class="card"><span class="card-tag">Focus Timer &amp; Mini Apps</span><h3>Essential tools built right in</h3><p>Notes, a Focus timer that blocks the apps you pick or locks the whole device, Calendar, Reader, Soundscape, Weather, and Calculator.</p></article>
-      </div>
-    </section>
-
-    <section id="themes" class="block">
-      <div class="section-head">
-        <h2>Five surface themes &amp; E-Ink mode</h2>
-        <p>Switch between Obsidian, Graphite, Matte, PS2, and PS1—paired with Orange, PS2 Blue, Amber, or Sage accents and optional E-Ink grayscale.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Real Launcher Palettes</span>
-        <h3>Try them in Settings on the phone above</h3>
-        <div class="palette-swatches">
-          <span class="swatch" style="background:#000000;color:#F4F4F5;">Obsidian #000000</span>
-          <span class="swatch" style="background:#20242B;color:#F1F5F9;">Graphite #20242B</span>
-          <span class="swatch" style="background:#404040;color:#FFFFFF;">Matte #404040</span>
-          <span class="swatch" style="background:#071226;color:#E8F1FF;">PS2 #071226</span>
-          <span class="swatch" style="background:#221F2E;color:#EEEAF7;">PS1 #221F2E</span>
+        <div class="control-row">
+          <span class="control-label">Accent</span>
+          <div class="pill-group" data-control="accent">
+            <button class="swatch" type="button" data-value="orange" aria-label="Orange" title="Orange" style="--c:#f97316;--r:#f97316"></button>
+            <button class="swatch" type="button" data-value="ps2_blue" aria-label="PS2 Blue" title="PS2 Blue" style="--c:#4f7df3;--r:#4f7df3"></button>
+            <button class="swatch" type="button" data-value="amber" aria-label="Amber" title="Amber" style="--c:#fbbf24;--r:#fbbf24"></button>
+            <button class="swatch" type="button" data-value="sage" aria-label="Sage" title="Sage" style="--c:#34d399;--r:#34d399"></button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Clock</span>
+          <div class="pill-group" data-control="clockStyle">
+            <button class="pill" type="button" data-value="editorial" aria-label="Editorial clock" title="Editorial">10:10</button>
+            <button class="pill" type="button" data-value="split" aria-label="Split clock" title="Split">10:10 <span class="far">AM</span></button>
+            <button class="pill" type="button" data-value="words" aria-label="Words clock" title="Words">Ten Ten</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Text</span>
+          <div class="pill-group" data-control="typo">
+            <button class="pill t-clean" type="button" data-value="clean" aria-label="Clean text" title="Clean">Aa</button>
+            <button class="pill t-readable" type="button" data-value="readable" aria-label="Readable text" title="Readable">Aa</button>
+            <button class="pill t-retro" type="button" data-value="retro" aria-label="Retro DOS text" title="Retro DOS">DOS</button>
+            <button class="pill t-bold" type="button" data-value="bold" aria-label="Bold text" title="Bold">Aa</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Battery</span>
+          <div class="pill-group" data-control="batteryDisplay">
+            <button class="pill" type="button" data-value="normal" aria-label="Battery as a percentage" title="Normal">76%</button>
+            <button class="pill" type="button" data-value="line-above" aria-label="Battery line above the time" title="Line Above"><span class="batt above" aria-hidden="true">10:10</span></button>
+            <button class="pill" type="button" data-value="line-below" aria-label="Battery line below the time" title="Line Below"><span class="batt below" aria-hidden="true">10:10</span></button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Look</span>
+          <div class="pill-group">
+            <button class="pill" type="button" data-toggle="grayscale">E-Ink</button>
+            <button class="pill" type="button" data-toggle="showIcons">Icons</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="web-os" class="block">
-      <div class="section-head">
-        <h2>Same calm design, two platforms</h2>
-        <p>Built as both an installable browser Web OS and a native Android launcher.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card"><span class="card-tag">Coming Soon</span><h3>StyleFocus Web OS</h3><p>Style and Focus pages, the A–Z app list, the Focus timer, and synced preferences with Google sign-in.</p></article>
-        <article class="card"><span class="card-tag">Coming Soon</span><h3>Native Android Launcher</h3><p>The exact same calm layout built natively with Kotlin and Jetpack Compose for Android's real HOME role—public downloads aren't open yet.</p></article>
-      </div>
+    <section id="moods" class="block">
+      <h2>Moods</h2>
+      <div class="moods"></div>
+    </section>
+
+    <section id="does" class="block">
+      <h2>What it does</h2>
+      <div class="shows"></div>
     </section>
   </main>
 
   <footer class="container">
-    <span>StyleFocus 1.11 — Attention is a choice.</span>
-    <span>Promo Preview</span>
+    <span>Android and web. Coming soon.</span>
+    <span>Live demo. Nothing you type is saved.</span>
   </footer>
 
-  <script>
-    const phoneScreen = document.getElementById("phone-screen");
-    const viewport = document.getElementById("p-viewport");
-    const dock = document.getElementById("p-dock");
-    const navbar = document.getElementById("p-navbar");
-    const sheetHost = document.getElementById("p-sheet-host");
-    const toastEl = document.getElementById("p-toast");
-    const btnSettings = document.getElementById("btn-settings");
-    const btnFocus = document.getElementById("btn-focus");
-    const battPctEl = document.getElementById("p-batt-pct");
-
-    // Everything here is demo data. Nothing is saved and nothing is sent anywhere.
-    const svg = (size, body, width = 1.8) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-    const PATHS = {
-      WhatsApp: `<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>`,
-      Calendar: `<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>`,
-      Notes: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>`,
-      Messages: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,
-      Phone: `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,
-      Camera: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`,
-      "Focus Timer": `<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>`,
-      Instagram: `<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>`,
-      Weather: `<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 17.7"/><path d="M6 19h11.5"/>`,
-      Calculator: `<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/>`,
-      Soundscape: `<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>`,
-      X: `<path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>`,
-    };
-    const TILE = { WhatsApp: "#22c55e", Calendar: "#0d9488", Notes: "#d97706", Messages: "#0284c7", Phone: "#059669", Camera: "#52525b", "Focus Timer": "#ea580c", Instagram: "#c026d3", Weather: "#2563eb", Calculator: "#4f46e5", Soundscape: "#7c3aed", X: "#3f3f46" };
-    const DELAY = { Instagram: "30s Pause", X: "30s Pause", WhatsApp: "5s Pause" };
-    const USED = { WhatsApp: "14m", Calendar: "2m", Notes: "11m", Messages: "8m" };
-    const ALL_APPS = Object.keys(PATHS).sort();
-    const homeApps = ["WhatsApp", "Calendar", "Notes", "Messages"];
-    const gridApps = ["Phone", "Messages", "Notes", "Focus Timer", "Camera", "Soundscape", "Calendar", "Calculator"];
-
-    const state = {
-      screen: "home", overlay: null, settingsTab: "layout", typo: "clean", theme: "obsidian", accent: "orange", mode: "minimal", mainPage: "style",
-      grayscale: false, use24Hour: false, showIcons: true, showLabels: true, showSettingsWheel: true, batteryDisplay: "line-below",
-      showDock: true, dockLeft: "Phone", dockRight: "Camera", showTime: true, showDate: true, showTemp: true, clockStyle: "words",
-      alignment: "left", showScreenTime: false, showAppUsage: false, recentsBg: "default", pinInput: "", pinSaved: false,
-      focusAppsOn: true, focusApps: ["WhatsApp", "Calendar", "", ""], calendarTarget: "StyleFocus", aiApp: "Claude", googleTasks: false,
-      intention: "Finish deep work before checking feeds", gatedApp: null, gateSeconds: 5, focusActive: false, drawerQuery: "", history: [],
-      picker: null, taskMenu: null, removed: null, notes: "Dentist tomorrow 15:30", draft: "",
-      tasks: [{ text: "Morning walk without phone", done: true }, { text: "Finish writing before feeds", done: false }, { text: "Read 20 pages tonight", done: false }],
-    };
-
-    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-    let gateTimer = null, toastTimer = null, undoTimer = null;
-    function clearGateTimer() { if (gateTimer) { clearInterval(gateTimer); gateTimer = null; } }
-    function toast(text) { toastEl.textContent = text; toastEl.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("on"), 2400); }
-
-    function syncControls() {
-      const mark = (id, key, value) => document.querySelectorAll(`#${id} .pill`).forEach((b) => { const on = b.dataset[key] === value; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
-      mark("main-pills", "main", state.mainPage); mark("screen-pills", "screen", state.screen); mark("clock-pills", "clock", state.clockStyle); mark("theme-pills", "theme", state.theme);
-      document.querySelector('#screen-pills [data-screen="left"]').textContent = state.mainPage === "style" ? "Focus" : "Style";
-      phoneScreen.dataset.theme = state.theme; phoneScreen.dataset.accent = state.accent; phoneScreen.dataset.typo = state.typo;
-      phoneScreen.classList.toggle("grayscale", state.grayscale);
-      btnSettings.style.display = state.showSettingsWheel ? "inline-flex" : "none";
-      btnSettings.classList.toggle("active", state.overlay === "settings");
-      btnFocus.classList.toggle("active", state.overlay === "focus" || state.focusActive);
-      // The battery belongs to the home page and to All Apps, never to the page beside home.
-      battPctEl.hidden = !(state.batteryDisplay === "normal" && (state.screen === "home" || state.screen === "drawer"));
-    }
-
-    function setProp(key, val) { state[key] = val; if (key === "settingsTab") state.picker = null; render(); }
-    function toggleProp(key) {
-      state[key] = !state[key];
-      // Icons and names can't both be off, or there would be nothing to tap.
-      if (key === "showIcons" && !state.showIcons) state.showLabels = true;
-      if (key === "showLabels" && !state.showLabels) state.showIcons = true;
-      render();
-    }
-
-    function setScreen(screen, recordHistory = true) {
-      clearGateTimer();
-      if (recordHistory && screen !== state.screen && state.screen !== "lock") { state.history.push(state.screen); if (state.history.length > 10) state.history.shift(); }
-      Object.assign(state, { overlay: null, gatedApp: null, picker: null, taskMenu: null, drawerQuery: "", screen }); render(true);
-    }
-    function goHome() { clearGateTimer(); Object.assign(state, { overlay: null, gatedApp: null, picker: null, taskMenu: null, screen: "home" }); render(true); }
-    function goBack() {
-      clearGateTimer();
-      if (state.picker) { state.picker = null; render(); return; }
-      if (state.taskMenu !== null) { state.taskMenu = null; render(); return; }
-      if (state.overlay) { state.overlay = null; state.gatedApp = null; render(); return; }
-      if (state.history.length > 0) { state.screen = state.history.pop(); render(true); return; }
-      if (state.screen !== "home") goHome();
-    }
-    function toggleOverlay(name) { clearGateTimer(); if (state.screen === "lock") state.screen = "home"; state.picker = null; state.taskMenu = null; state.overlay = state.overlay === name ? null : name; render(); }
-    function openConnected() { state.settingsTab = "focus"; state.taskMenu = null; state.overlay = "settings"; render(); const s = document.querySelector(".p-sheet-scroll"); s.scrollTop = s.scrollHeight; }
-
-    function openApp(name) {
-      if (name === "Focus Timer") { toggleOverlay("focus"); return; }
-      clearGateTimer();
-      state.gatedApp = name; state.gateSeconds = 5; state.overlay = "gate"; render(true);
-      gateTimer = setInterval(() => {
-        state.gateSeconds = Math.max(0, state.gateSeconds - 1);
-        const el = document.getElementById("gate-countdown");
-        if (el) el.textContent = state.gateSeconds > 0 ? `${state.gateSeconds}s` : "Ready";
-        if (state.gateSeconds === 0) clearGateTimer();
-      }, 1000);
-    }
-
-    // Intentions: tap ticks, hold removes, Undo brings it back for six seconds.
-    let holdTimer = null, held = false;
-    function holdStart(i) { held = false; clearTimeout(holdTimer); holdTimer = setTimeout(() => { held = true; removeTask(i); }, 550); }
-    function holdEnd() { clearTimeout(holdTimer); }
-    function tapTask(i) { if (held) { held = false; return; } state.tasks[i].done = !state.tasks[i].done; render(); if (state.googleTasks) toast("Google Tasks updated too"); }
-    function removeTask(i) {
-      clearTimeout(undoTimer);
-      state.removed = { index: i, task: state.tasks[i] }; state.tasks.splice(i, 1); state.taskMenu = null; render();
-      undoTimer = setTimeout(() => { state.removed = null; render(); }, 6000);
-    }
-    function undoRemove() { clearTimeout(undoTimer); held = false; if (state.removed) state.tasks.splice(state.removed.index, 0, state.removed.task); state.removed = null; render(); }
-    function addTask() { const text = state.draft.trim().slice(0, 80); if (!text) return; state.tasks.push({ text, done: false }); state.draft = ""; render(); if (state.googleTasks) toast("Added to Google Tasks too"); }
-    function lineToEvent(text) { const line = (text ?? state.notes.split("\n").find((l) => l.trim()) ?? "").trim(); toast(line === "Dentist tomorrow 15:30" ? "New event: Dentist · Thu 24 Dec · 15:30" : line ? "Opens your calendar with this line filled in" : "Write a line first"); }
-
-    // "Words" clock: 13:15 reads One Fifteen.
-    const SMALL = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
-    const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty"];
-    function timeWords(h, m) {
-      const minute = m === 0 ? "O'Clock" : m < 10 ? `Oh ${SMALL[m]}` : m < 20 ? SMALL[m] : `${TENS[Math.floor(m / 10)]} ${SMALL[m % 10]}`.trim();
-      return [SMALL[h % 12 || 12], minute];
-    }
-    const HOUR = 13, MINUTE = 15;
-    const clockParts = () => ({ hh: String(state.use24Hour ? HOUR : HOUR % 12 || 12).padStart(2, "0"), mm: String(MINUTE).padStart(2, "0") });
-
-    /* ---------- pages ---------- */
-    function chrome() {
-      const { hh, mm } = clockParts();
-      const ampm = state.use24Hour ? "" : `<span class="ampm">PM</span>`;
-      const line = `<div class="p-battery-line"><div class="p-battery-fill"></div></div>`;
-      let clock = "";
-      if (state.showTime) {
-        if (state.clockStyle === "words") { const [h, m] = timeWords(HOUR, MINUTE); clock = `<div class="p-clock words">${h} <span class="accent">${m}</span></div>`; }
-        else if (state.clockStyle === "split") clock = `<div class="p-clock split"><span>${hh}</span><span class="accent">${mm}</span></div>`;
-        else clock = `<div class="p-clock">${hh}<span class="accent">:</span>${mm}${ampm}</div>`;
-      }
-      const meta = [];
-      if (state.showDate) meta.push("Wed, Dec 23");
-      if (state.showTemp) meta.push("16° Clear");
-      if (state.showScreenTime && state.mainPage === "style") meta.push("41m used");
-      return `<div class="p-chrome">${state.batteryDisplay === "line-above" ? line : ""}${clock}${state.batteryDisplay === "line-below" ? line : ""}${meta.length ? `<div class="p-meta">${meta.join(" · ")}</div>` : ""}<div class="p-note">${esc(state.intention)}</div></div>`;
-    }
-
-    function appRow(name) {
-      return `<button class="p-app-row" type="button" onclick="openApp('${name}')"><span class="p-app-left">${state.showIcons ? `<span class="p-app-icon" style="background:${TILE[name]}">${svg(15, PATHS[name], 2)}</span>` : ""}${state.showLabels ? `<span>${name}</span>` : `<span class="sr">${name}</span>`}</span>${state.showAppUsage && state.alignment === "left" && USED[name] ? `<span class="p-app-usage">${USED[name]}</span>` : ""}</button>`;
-    }
-    function styleBody() {
-      if (state.mode === "normal" || !state.showLabels) return `<div class="p-icon-grid">${gridApps.map((n) => `<button class="p-grid-item" type="button" onclick="openApp('${n}')">${state.showIcons ? `<span class="p-grid-tile" style="background:${TILE[n]}">${svg(19, PATHS[n], 2)}</span>` : ""}<span class="${state.showLabels ? "" : "sr"}">${n.replace(" Timer", "")}</span></button>`).join("")}</div>`;
-      return `<div class="p-app-list">${homeApps.map(appRow).join("")}</div>`;
-    }
-
-    const kebab = svg(14, `<path d="M12 5h.01M12 12h.01M12 19h.01"/>`, 3);
-    function focusWidgets() {
-      const rows = state.tasks.map((t, i) => `<div class="p-task-row"><button class="p-task" type="button" aria-pressed="${t.done}" onclick="tapTask(${i})" onpointerdown="holdStart(${i})" onpointerup="holdEnd()" onpointerleave="holdEnd()" onpointercancel="holdEnd()" oncontextmenu="return false"><span class="p-checkbox ${t.done ? "checked" : ""}">${t.done ? svg(10, `<path d="M4 12l5 5L20 6"/>`, 3.5) : ""}</span><span class="${t.done ? "done" : ""}">${esc(t.text)}</span></button><button class="p-soft" type="button" aria-label="Send ${esc(t.text)}" onclick="state.taskMenu=state.taskMenu===${i}?null:${i};render()">${kebab}</button></div>${state.taskMenu === i ? `<div class="p-task-menu"><button type="button" onclick="state.taskMenu=null;render();lineToEvent(state.tasks[${i}].text)">Add to Calendar</button><button type="button" onclick="state.taskMenu=null;render();toast('Sent to Reminders')">Send to Reminders</button><button type="button" onclick="openConnected()">Choose apps…</button></div>` : ""}`);
-      if (state.removed) rows.splice(state.removed.index, 0, `<div class="p-undo"><span>Removed.</span><button type="button" onclick="undoRemove()">Undo</button></div>`);
-      return `<section class="p-widget"><div class="p-widget-head"><span>${state.googleTasks ? "Intentions · Google Tasks" : "Intentions"}</span><span class="font-mono">Hold to remove</span></div>${rows.join("")}
-          <form class="p-task-row p-add" onsubmit="event.preventDefault();addTask()"><input aria-label="Add intention" placeholder="Add intention..." maxlength="80" value="${esc(state.draft)}" oninput="state.draft=this.value" /><button class="p-soft" type="submit" aria-label="Add">${svg(14, `<path d="M12 5v14M5 12h14"/>`, 2)}</button></form></section>
-        <section class="p-widget"><div class="p-widget-head"><span>Scratchpad</span></div><textarea class="p-pad" aria-label="Scratchpad" maxlength="300" oninput="state.notes=this.value">${esc(state.notes)}</textarea>
-          <div class="p-pad-row"><button class="p-soft wide" type="button" onclick="lineToEvent()">Line → Event</button><button class="p-soft" type="button" aria-label="Share" onclick="toast('Opens your share menu')">${svg(14, `<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>`, 2)}</button><button class="p-soft" type="button" aria-label="Send to ${state.aiApp}" onclick="toast('Opens ${state.aiApp} with your note')">AI</button><button class="p-soft" type="button" aria-label="Dictate" onclick="toast('Speak, and it types here')">${svg(14, `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>`, 2)}</button></div></section>`;
-    }
-    function focusBody(isHome) {
-      const apps = isHome && state.focusAppsOn ? state.focusApps.filter((n, i, all) => n && all.indexOf(n) === i) : [];
-      const head = isHome ? "" : `<div class="p-focus-head"><span>Today</span><strong>Focus</strong></div>`;
-      return `${head}${apps.length ? `<div class="p-app-list tight">${apps.map(appRow).join("")}</div>` : ""}${focusWidgets()}`;
-    }
-    function pageHtml(which) {
-      const isHome = which === "home";
-      const isStyle = isHome === (state.mainPage === "style");
-      return `<div class="p-home ${isStyle && state.alignment === "center" && state.mode === "minimal" ? "centered" : ""} ${isStyle ? "is-style" : ""}">${isHome ? chrome() : ""}${isStyle ? styleBody() : focusBody(isHome)}</div>`;
-    }
-    function drawerRows() {
-      const q = state.drawerQuery.trim().toLowerCase();
-      const found = ALL_APPS.filter((n) => n.toLowerCase().includes(q));
-      if (!found.length) return `<p class="p-empty">No matching apps</p>`;
-      return found.map((n) => `<button class="p-drawer-item" type="button" onclick="openApp('${n}')"><span class="p-app-icon" style="background:${TILE[n]}">${svg(15, PATHS[n], 2)}</span><span><span class="title">${n}</span>${DELAY[n] ? `<span class="sub">${DELAY[n]}</span>` : ""}</span></button>`).join("");
-    }
-
-    /* ---------- settings ---------- */
-    const cap = (t) => `<div class="p-sec-cap">${t}</div>`;
-    const chips = (key, options, rows) => {
-      let html = "", from = 0;
-      for (const count of rows ?? [options.length]) { html += `<div class="p-opts" style="grid-template-columns:repeat(${count},1fr)">${options.slice(from, from + count).map(([id, label]) => `<button class="p-chip ${state[key] === id ? "active" : ""}" type="button" aria-pressed="${state[key] === id}" onclick="setProp('${key}','${id}')">${label}</button>`).join("")}</div>`; from += count; }
-      return html;
-    };
-    const sw = (key, label) => `<button class="p-switch-row" type="button" role="switch" aria-checked="${state[key]}" onclick="toggleProp('${key}')"><span>${label}</span><span class="p-real-switch ${state[key] ? "on" : ""}"></span></button>`;
-    const pick = (id, caption, value) => `<button class="p-pick" type="button" aria-haspopup="menu" onclick="state.picker='${id}';render()"><small>${caption}</small><span>${value}</span></button>`;
-
-    // One half-height, two-column menu for every app choice.
-    function pickerOptions() {
-      const id = state.picker;
-      if (id === "left" || id === "right") { const key = id === "left" ? "dockLeft" : "dockRight"; return { now: state[key], options: ALL_APPS, set: (v) => (state[key] = v) }; }
-      if (id.startsWith("slot")) { const n = Number(id.slice(4)); return { now: state.focusApps[n] || "None", options: ["None", ...ALL_APPS], set: (v) => (state.focusApps[n] = v === "None" ? "" : v) }; }
-      if (id === "calendar") return { now: state.calendarTarget, options: ["StyleFocus", "Google", "Outlook"], set: (v) => (state.calendarTarget = v) };
-      return { now: state.aiApp, options: ["ChatGPT", "Claude", "Gemini", "Copilot", "Perplexity"], set: (v) => (state.aiApp = v) };
-    }
-    function choose(value) { pickerOptions().set(value); state.picker = null; render(); }
-
-    function renderSettingsSheet() {
-      const tab = state.settingsTab;
-      let body = "";
-      if (tab === "layout") {
-        body = `<div class="p-pair"><div>${cap("Main Page")}${chips("mainPage", [["style", "Style"], ["focus", "Focus"]])}</div><div>${cap("Launcher Mode")}${chips("mode", [["minimal", "Minimal"], ["normal", "Normal"]])}</div></div>
-          <p class="p-hint">Your home screen. The other page sits to its left.</p>
-          <div>${cap("Apps")}<div class="p-three">${sw("showIcons", "App Icons")}${sw("showLabels", "App Names")}${sw("showSettingsWheel", "Settings Wheel")}</div></div>
-          <div class="p-pair mid">${cap("Minimal List Alignment")}<div>${chips("alignment", [["left", "Left"], ["center", "Center"]])}</div></div>
-          <div>${cap("Dock &amp; Recents")}<div class="p-three">${sw("showDock", "Bottom Dock")}${state.showDock ? pick("left", "Left", state.dockLeft) + pick("right", "Right", state.dockRight) : ""}</div></div>
-          <div>${cap("Recents Background")}${chips("recentsBg", [["default", "Default"], ["black", "Black"]])}</div>`;
-      } else if (tab === "display") {
-        const el = (key, label) => `<button class="p-chip ${state[key] ? "active" : ""}" type="button" aria-pressed="${state[key]}" onclick="toggleProp('${key}')">${label}</button>`;
-        body = `<div class="p-pair"><div>${cap("Surface Theme")}${chips("theme", [["obsidian", "Obsidian"], ["graphite", "Graphite"], ["matte", "Matte"], ["ps2", "PS2"], ["ps1", "PS1"]], [2, 3])}</div><div>${cap("Text Style")}${chips("typo", [["clean", "Clean"], ["readable", "Readable"], ["retro", "Retro DOS"], ["bold", "Bold"]], [2, 2])}</div></div>
-          <div>${cap("Accent Color")}${chips("accent", [["orange", "Orange"], ["ps2_blue", "PS2 Blue"], ["amber", "Amber"], ["sage", "Sage"]])}</div>
-          <div class="p-pair">${sw("grayscale", "E-Ink (Grayscale)")}${sw("use24Hour", "24-Hour Clock")}</div>
-          <div class="p-pair"><div>${cap("Elements")}<div class="p-opts" style="grid-template-columns:1fr 1fr">${el("showTime", "Time")}${el("showDate", "Date")}</div><div class="p-opts">${el("showTemp", "Temp")}</div></div><div>${cap("Clock Style")}${chips("clockStyle", [["editorial", "Editorial"], ["split", "Split"], ["words", "Words"]], [2, 1])}</div></div>
-          <div>${cap("Battery Display")}${chips("batteryDisplay", [["normal", "Normal"], ["line-above", "Line Above"], ["line-below", "Line Below"]])}</div>`;
-      } else if (tab === "focus") {
-        const slot = (n, caption) => pick(`slot${n}`, caption, state.focusApps[n] || "None");
-        body = `<div>${cap("Home Layout")}<div class="p-three">${sw("focusAppsOn", "Apps")}${state.focusAppsOn ? slot(0, "App 1") + slot(1, "App 2") : ""}</div>${state.focusAppsOn ? `<div class="p-pair" style="margin-top:6px">${slot(2, "Extra 1")}${slot(3, "Extra 2")}</div>` : ""}<p class="p-hint">Shown when Focus is your Main Page.</p></div>
-          <div class="p-pair">${sw("showScreenTime", "Screen Time")}${sw("showAppUsage", "App Time")}</div>
-          <div>${cap("Connected Apps")}<p class="p-hint" style="margin:0 0 6px">Where the scratchpad, calendar and intentions send things.</p><div class="p-pair">${pick("calendar", "Calendar", state.calendarTarget)}${pick("ai", "AI", state.aiApp)}</div><button class="p-pick" style="margin-top:6px" type="button" onclick="state.googleTasks=!state.googleTasks;render();toast(state.googleTasks?'Demo: intentions now sync both ways':'Disconnected')"><small>Google Tasks</small><span>${state.googleTasks ? "My Tasks" : "Connect"}</span></button></div>`;
-      } else {
-        body = `<div>${cap("Emergency Passcode")}<div class="p-pin-row"><input class="p-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4–8 Digit PIN" aria-label="Demo PIN" value="${esc(state.pinInput)}" oninput="this.value=this.value.replace(/\\D/g,'');state.pinInput=this.value;state.pinSaved=false" /><button class="p-pin-save" type="button" onclick="state.pinSaved=state.pinInput.length>=4;render();toast(state.pinSaved?'Saved (demo only)':'4–8 digits')">${state.pinSaved ? "Saved ✓" : "Save"}</button></div></div>
-          <div>${cap("System &amp; Access")}<div class="p-link-row"><span>Default Home Launcher</span><span class="ok">Active</span></div><div class="p-link-row"><span>Screen-Time Usage Access</span><span class="ok">Granted</span></div><div class="p-link-row"><span>Notification Filter Access</span><span class="ok">Granted</span></div></div><p class="p-hint">StyleFocus v1.11</p>`;
-      }
-      const before = document.querySelector(".p-sheet-scroll")?.scrollTop || 0;
-      let menu = "";
-      if (state.picker) { const { now, options } = pickerOptions(); menu = `<div class="p-menu-wrap" onclick="if(event.target===this)goBack()"><div class="p-menu no-scrollbar" role="menu">${options.map((o) => `<button type="button" role="menuitem" class="${o === now ? "on" : ""}" onclick="choose('${o}')"><span>${o}</span>${o === now ? svg(13, `<path d="M4 12l5 5L20 6"/>`, 2.4) : ""}</button>`).join("")}</div></div>`; }
-      const tabs = [["layout", "Layout"], ["display", "Display"], ["focus", "Focus"], ["system", "System &amp;<br/>Access"]];
-      sheetHost.innerHTML = `<div class="p-sheet-backdrop"><div class="p-sheet-dismiss-area" onclick="goBack()" title="Tap outside to close"></div><div class="p-sheet"><button class="p-sheet-handle" type="button" onclick="goBack()" aria-label="Close settings"></button><div class="p-sheet-tabs" role="tablist">${tabs.map(([id, l]) => `<button class="p-sheet-tab ${tab === id ? "active" : ""}" type="button" role="tab" aria-selected="${tab === id}" onclick="setProp('settingsTab','${id}')">${l}</button>`).join("")}</div><div class="p-sheet-scroll no-scrollbar" data-tab="${tab}">${body}</div></div>${menu}</div>`;
-      if (lastTab === tab) document.querySelector(".p-sheet-scroll").scrollTop = before;
-      lastTab = tab;
-    }
-    let lastTab = null;
-
-    /* ---------- drawing ---------- */
-    function render(top = false) {
-      syncControls();
-      const { screen, overlay } = state;
-      const isLock = screen === "lock" && !overlay;
-      const pages = screen === "home" || screen === "left";
-      dock.style.display = pages && state.showDock && (!overlay || overlay === "settings") ? "flex" : "none";
-      navbar.style.display = isLock ? "none" : "flex";
-      navbar.classList.toggle("sheet-open", overlay === "settings");
-      dock.innerHTML = [state.dockLeft, state.dockRight].map((n) => `<button class="p-dock-btn" type="button" onclick="openApp('${n}')" title="${n}" aria-label="${n}">${svg(21, PATHS[n], 1.9)}</button>`).join("");
-      if (overlay === "settings") renderSettingsSheet(); else { sheetHost.innerHTML = ""; lastTab = null; }
-
-      const keep = top ? 0 : viewport.scrollTop;
-      if (overlay === "focus") viewport.innerHTML = `<div class="p-overlay between"><div class="p-ov-head"><span class="p-ov-title">Focus Timer</span><button class="p-ov-close" type="button" onclick="goBack()">Close</button></div><div class="p-ov-mid"><div class="font-mono p-ov-tag">${state.focusActive ? "SESSION ACTIVE · APPS LOCKED" : "DEEP WORK TIMER"}</div><div class="p-ov-big">25:00</div><p>Blocks the apps you pick and holds a 30s pause while it runs.</p></div><div class="p-ov-actions"><button class="p-action-btn" type="button" onclick="toggleProp('focusActive')">${state.focusActive ? "End Focus Session" : "Start 25m Focus"}</button><button class="p-action-ghost" type="button" onclick="goHome()">Return Home</button></div></div>`;
-      else if (overlay === "gate") viewport.innerHTML = `<div class="p-overlay between"><div class="p-ov-head"><span class="p-ov-title">MindfulGate</span><span class="font-mono p-ov-tag">App Delay</span></div><div class="p-ov-mid"><div class="p-ov-big" id="gate-countdown">${state.gateSeconds > 0 ? `${state.gateSeconds}s` : "Ready"}</div><strong>Take a breath before opening ${state.gatedApp}</strong><p>A short pause helps break automatic thumb loops.</p></div><div class="p-ov-actions"><button class="p-action-btn" type="button" onclick="goHome()">Stay Focused · Return Home</button><button class="p-action-ghost" type="button" onclick="goBack()">Close Preview</button></div></div>`;
-      else if (overlay === "recents") {
-        const other = state.mainPage === "style" ? "Focus" : "Style";
-        const list = [["home", "Home", state.mainPage === "style" ? "Clock, apps and dock" : "Clock, intentions and scratchpad"], ["left", other, "The page to the left of home"], ["drawer", "All Apps", "A–Z with search"], ["lock", "Lock Screen", "Quiet clock and digest"]];
-        viewport.innerHTML = `<div class="p-overlay"><div class="p-ov-head"><span class="p-ov-title">Switch Screen</span><button class="p-ov-close" type="button" onclick="goBack()">Close</button></div>${list.map(([id, t, d]) => `<button class="p-recent" type="button" onclick="setScreen('${id}')"><strong>${t}${screen === id ? " · Current" : ""}</strong><span>${d}</span></button>`).join("")}</div>`;
-      } else if (screen === "drawer") viewport.innerHTML = `<div class="p-drawer"><div class="p-search"><input value="${esc(state.drawerQuery)}" placeholder="Search ${ALL_APPS.length} apps..." aria-label="Search apps" oninput="state.drawerQuery=this.value;document.getElementById('drawer-list').innerHTML=drawerRows()" /></div><div class="p-drawer-list no-scrollbar" id="drawer-list">${drawerRows()}</div></div>`;
-      else if (screen === "lock") {
-        const { hh, mm } = clockParts();
-        const [h, m] = timeWords(HOUR, MINUTE);
-        viewport.innerHTML = `<div class="p-lock"><div><div class="p-lock-date">Wednesday, Dec 23</div><div class="p-lock-clock ${state.clockStyle === "words" ? "words" : ""}">${state.clockStyle === "words" ? `${h} <span class="accent">${m}</span>` : `${hh}<span class="accent">:</span>${mm}`}</div><div class="p-lock-next">Next · 15:30 Deep work block</div></div><div><div class="p-lock-alert"><small>Messages · 2m ago</small><strong>Alex</strong><span>Still on for coffee later?</span></div><div class="p-lock-held">2 low-priority alerts held in digest</div></div><div><div class="p-lock-bottom"><button class="p-lock-circle" type="button" onclick="goHome()" aria-label="Phone">${svg(15, PATHS.Phone, 2)}</button><button class="p-lock-pill" type="button" onclick="goHome()">Unlock</button></div><div class="p-home-bar"></div></div></div>`;
-      } else viewport.innerHTML = pageHtml(screen);
-      viewport.scrollTop = keep;
-    }
-
-    // Swipe or drag sideways to turn the page, like on the phone.
-    const ORDER = ["left", "home", "drawer"];
-    let start = null, dragged = false;
-    viewport.addEventListener("pointerdown", (e) => { dragged = false; start = state.overlay || (e.pointerType === "mouse" && e.target.closest("input,textarea")) ? null : { x: e.clientX, y: e.clientY }; });
-    window.addEventListener("pointerup", (e) => {
-      if (!start) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
-      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      const next = ORDER[ORDER.indexOf(state.screen) + (dx < 0 ? 1 : -1)];
-      if (ORDER.includes(state.screen) && next) { dragged = true; holdEnd(); setTimeout(() => (dragged = false), 60); setScreen(next); }
-    });
-    window.addEventListener("pointercancel", () => { start = null; });
-    phoneScreen.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
-
-    const onPill = (id, key, act) => document.getElementById(id).addEventListener("click", (e) => { const b = e.target.closest(".pill"); if (b) act(b.dataset[key]); });
-    onPill("main-pills", "main", (v) => { state.mainPage = v; setScreen("home", false); });
-    onPill("screen-pills", "screen", (v) => setScreen(v));
-    onPill("clock-pills", "clock", (v) => { state.clockStyle = v; state.showTime = true; if (state.screen !== "lock") { state.overlay = null; state.screen = "home"; } render(true); });
-    onPill("theme-pills", "theme", (v) => { state.theme = v; render(); });
-
-    btnSettings.addEventListener("click", () => toggleOverlay("settings"));
-    btnFocus.addEventListener("click", () => toggleOverlay("focus"));
-    document.getElementById("nav-recents").addEventListener("click", () => toggleOverlay("recents"));
-    document.getElementById("nav-home").addEventListener("click", goHome);
-    document.getElementById("nav-back").addEventListener("click", goBack);
-    render();
-  </script>
+  <!-- Kept at the end without "defer": Safari runs deferred scripts before the stylesheets are in, and the phones need the real layout. -->
+  <script src="phone.js?v=112"></script>
+  <script src="site.js?v=112"></script>
 </body>
 </html>
