@@ -23,7 +23,7 @@
   const SETS = [["focus", "home", "minimal"], ["midnight", "dusk", "paper"], ["terminal", "arcade", "fog"]];
   const GLOW = { orange: "#f97316", ps2_blue: "#4f7df3", amber: "#fbbf24", sage: "#34d399" };
   const INTENTION = "Finish deep work before checking feeds";
-  const look = (id) => { const { name, ...rest } = MOODS[id]; return { ...PLAIN, intention: INTENTION, ...rest }; };
+  const look = (id) => { const { name, ...rest } = MOODS[id]; return { ...PLAIN, label: `${name} phone`, intention: INTENTION, ...rest }; };
   const glow = (s) => (s.grayscale ? "#d4d4d8" : GLOW[s.accent]);
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -47,21 +47,24 @@
 
   units.forEach((unit) => {
     const id = unit.dataset.phone;
-    const phone = (phones[id] = createPhone($(".phone-host", unit), { label: `${MOODS[id].name} phone`, live: true, swipe: !small.matches, battery: 76, blocked: ["Instagram", "X"], ...look(id) }));
+    const phone = (phones[id] = createPhone($(".phone-host", unit), { live: true, swipe: !small.matches, battery: 76, blocked: ["Instagram", "X"], ...look(id) }));
     phone.onchange = () => { unit.style.setProperty("--glow", glow(phone.state)); if (id === selected) sync(); };
     unit.style.setProperty("--glow", glow(phone.state));
     unit.addEventListener("pointerdown", () => { if (!small.matches) select(id); });
-    unit.addEventListener("focusin", () => { if (!small.matches) select(id); });
+    // The controls follow the Tab key too, also into a phone that only peeks in from the side. (Nothing "related" means the phone put its own focus back after a redraw.)
+    // The slide starts a moment later, because Safari scrolls to the button itself first and would stop it.
+    unit.addEventListener("focusin", (e) => { if (id !== selected && (!small.matches || e.relatedTarget)) { select(id); setTimeout(() => show(id)); } });
     // On a phone, tapping one that peeks in from the side slides it to the middle (site.css switches its own buttons off).
     unit.addEventListener("click", () => { if (small.matches && id !== selected) show(id); });
   });
 
-  function wear(id, mood) {
+  function wear(id, mood, wait = 0) {
     const unit = units.find((u) => u.dataset.phone === id);
     phones[id].set(look(mood), { home: true });
     $(".unit-name", unit).textContent = MOODS[mood].name;
     tabs.find((b) => b.dataset.phone === id).textContent = MOODS[mood].name;
-    unit.classList.remove("waking"); void unit.offsetWidth; unit.classList.add("waking");
+    // The screen goes dark and lights up in its new mood.
+    if (!still.matches) phones[id].el.animate([{ opacity: 0, easing: "ease" }, { opacity: 0.08, offset: 0.35, easing: "ease" }, { opacity: 1 }], { duration: 600, delay: wait, fill: "backwards" });
   }
 
   all("[data-control] button").forEach((b) => b.addEventListener("click", () => {
@@ -79,7 +82,8 @@
   }));
   $("#shuffle").addEventListener("click", () => {
     set = (set + 1) % SETS.length;
-    units.forEach((u, i) => setTimeout(() => wear(u.dataset.phone, SETS[set][i]), still.matches ? 0 : i * 110));
+    // All three change at once and light up one after another, so nothing can overwrite what you press next.
+    units.forEach((u, i) => wear(u.dataset.phone, SETS[set][i], i * 110));
   });
 
   // On a phone only one setting shows at a time, so the phone you are changing stays in sight.
@@ -118,7 +122,7 @@
   small.addEventListener("change", () => { units.forEach((u) => phones[u.dataset.phone].set({ swipe: !small.matches })); show(selected, false); });
   // A phone's address bar sliding away counts as a resize too, so never pull the row from under a finger.
   let touched = false, lifted = 0;
-  row.addEventListener("touchstart", () => { clearTimeout(lifted); touched = true; }, { passive: true });
+  row.addEventListener("touchstart", () => { clearTimeout(lifted); clearTimeout(steering); touched = true; steering = 0; }, { passive: true });
   for (const end of ["touchend", "touchcancel"]) row.addEventListener(end, () => { lifted = setTimeout(() => (touched = false), 500); }, { passive: true });
   addEventListener("resize", () => { if (!touched) show(selected, false); });
 

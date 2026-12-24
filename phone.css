@@ -29,6 +29,8 @@
 .phone-screen :focus-visible { outline: calc(2 * var(--u)) solid var(--p-accent); outline-offset: calc(-1 * var(--u)); }
 .phone-screen .no-bar { scrollbar-width: none; }
 .phone-screen .no-bar::-webkit-scrollbar { display: none; }
+/* What you type yourself may be one very long word. */
+.phone-screen .p-note, .phone-screen .p-task, .p-toast { overflow-wrap: anywhere; }
 .phone-screen .p-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* iPhones zoom the page into small text fields; 16px while typing stops that. */
 @supports (-webkit-touch-callout: none) { .phone-screen input:focus, .phone-screen textarea:focus { font-size: max(16px, 1em) !important; } }

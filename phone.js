@@ -109,7 +109,7 @@ window.createPhone = (() => {
     const chassis = host.firstElementChild;
     const $ = (sel) => chassis.querySelector(sel);
     const screen = $(".phone-screen"), topBar = $(".p-top-actions"), viewport = $(".p-viewport"), dock = $(".p-dock"), sheets = $(".p-sheets"), navbar = $(".p-navbar"), toastEl = $(".p-toast");
-    if (live) { chassis.setAttribute("role", "group"); chassis.setAttribute("aria-label", `${state.label}: live StyleFocus preview`); }
+    if (live) chassis.setAttribute("role", "group");
     else { chassis.inert = true; chassis.setAttribute("aria-hidden", "true"); }
     screen.tabIndex = -1;
 
@@ -143,22 +143,26 @@ window.createPhone = (() => {
       return `<div class="p-chrome">${state.batteryDisplay === "line-above" ? line : ""}${state.showTime ? clock() : ""}${state.batteryDisplay === "line-below" ? line : ""}${meta.length ? `<div class="p-meta">${meta.join(" · ")}</div>` : ""}${state.mode === "minimal" || state.mainPage === "focus" ? note() : ""}</div>`;
     }
     const tile = (name, size, cls = "p-app-icon") => `<span class="${cls}" style="background:${APPS[name]?.[0] ?? "#52525b"}">${icon(size, APPS[name]?.[1] ?? "", 2)}</span>`;
+    const spoken = (name, off) => off ? `aria-label="${esc(name)}, locked"` : "";
     function appRow(name) {
       const off = isBlocked(name), left = state.alignment === "left";
       const side = off && left ? `<span class="p-app-usage locked">Locked</span>` : state.showAppUsage && left && USED[name] ? `<span class="p-app-usage">${USED[name]}m</span>` : "";
-      return `<button class="p-app-row ${off ? "blocked" : ""}" type="button" data-app="${esc(name)}"><span class="p-app-left">${state.showIcons ? tile(name, 15) : ""}<span class="p-name">${esc(name)}</span></span>${side}</button>`;
+      return `<button class="p-app-row ${off ? "blocked" : ""}" type="button" data-app="${esc(name)}" ${spoken(name, off)}><span class="p-app-left">${state.showIcons ? tile(name, 15) : ""}<span class="p-name">${esc(name)}</span></span>${side}</button>`;
     }
     function appGrid(names) {
-      return `<div class="p-icon-grid">${names.map((n) => { const off = isBlocked(n); return `<button class="p-grid-item ${off ? "blocked" : ""}" type="button" data-app="${esc(n)}">${state.showIcons ? tile(n, 19, "p-grid-tile") : ""}<span class="${state.showLabels ? "p-name" : "p-sr"}">${off ? "Locked" : esc(n.replace(" Timer", ""))}</span></button>`; }).join("")}</div>`;
+      return `<div class="p-icon-grid">${names.map((n) => { const off = isBlocked(n); return `<button class="p-grid-item ${off ? "blocked" : ""}" type="button" data-app="${esc(n)}" ${spoken(n, off)}>${state.showIcons ? tile(n, 19, "p-grid-tile") : ""}<span class="${state.showLabels ? "p-name" : "p-sr"}">${off ? "Locked" : esc(n.replace(" Timer", ""))}</span></button>`; }).join("")}</div>`;
     }
     const useGrid = () => state.mode === "normal" || !state.showLabels;
-    const styleBody = () => useGrid() ? appGrid(state.mode === "normal" ? GRID_APPS.filter((n) => !state.hidden.includes(n)) : state.pinned) : `<div class="p-app-list">${state.pinned.map(appRow).join("")}</div>`;
+    // As in the app: hiding an app takes it off the home page too, and with nothing pinned the first six stand in.
+    const shown = (names) => names.filter((n) => !state.hidden.includes(n));
+    const pinned = () => { const some = shown(state.pinned); return some.length ? some : shown(ALL_APPS).slice(0, 6); };
+    const styleBody = () => useGrid() ? appGrid(state.mode === "normal" ? shown(GRID_APPS) : pinned()) : `<div class="p-app-list">${pinned().map(appRow).join("")}</div>`;
 
     /* ---------- Focus page ---------- */
     const more = (attrs, label) => `<button class="p-more" type="button" ${attrs} aria-label="${esc(label)}">${icon(14, I.dots, 3)}</button>`;
     const widget = {
       intentions() {
-        const rows = state.tasks.map((t, i) => `<div class="p-task-row"><button class="p-task" type="button" aria-pressed="${t.done}" data-do="task" data-a="${i}"><span class="p-checkbox ${t.done ? "checked" : ""}">${t.done ? icon(10, I.tick, 3.5) : ""}</span><span class="${t.done ? "done" : ""}">${esc(t.text)}</span></button>${more(`data-do="taskMenu" data-a="${i}"`, `Send ${t.text}`)}</div>${state.taskMenu === i ? `<div class="p-task-menu"><button type="button" data-do="taskEvent" data-a="${i}">Add to Calendar</button><button type="button" data-do="say" data-a="Sent to Reminders">Send to Reminders</button><button type="button" data-do="connected">Choose apps…</button></div>` : ""}`);
+        const rows = state.tasks.map((t, i) => `<div class="p-task-row"><button class="p-task" type="button" aria-pressed="${t.done}" data-do="task" data-a="${i}"><span class="p-checkbox ${t.done ? "checked" : ""}">${t.done ? icon(10, I.tick, 3.5) : ""}</span><span class="${t.done ? "done" : ""}">${esc(t.text)}</span></button>${more(`data-do="taskMenu" data-a="${i}"`, `Send ${t.text}`)}</div>${state.taskMenu === i ? `<div class="p-task-menu"><button type="button" data-do="taskEvent" data-a="${i}">Add to Calendar</button><button type="button" data-do="remind">Send to Reminders</button><button type="button" data-do="connected">Choose apps…</button></div>` : ""}`);
         if (state.removed) rows.splice(state.removed.index, 0, `<div class="p-undo"><span>Removed.</span><button type="button" data-do="undo">Undo</button></div>`);
         return `<section class="p-card"><div class="p-card-head"><span>Intentions</span>${state.googleTasks ? "<span>Google Tasks</span>" : ""}</div>${rows.join("")}<form class="p-task-row p-add"><input aria-label="Add intention" placeholder="Add intention..." maxlength="80" value="${esc(state.draft)}" data-in="draft" /><button class="p-more" type="submit" aria-label="Add">${icon(16, I.plus, 2.2)}</button></form></section>`;
       },
@@ -170,8 +174,13 @@ window.createPhone = (() => {
       },
       screentime: () => `<section class="p-card"><div class="p-card-head"><span>Time Pulse</span><span>41m</span></div>${Object.entries(USED).slice(0, 3).map(([n, min]) => `<div class="p-pulse"><div><span>${n}</span><span>${min}m</span></div><i style="--w:${Math.round(min / 14 * 100)}%"></i></div>`).join("")}</section>`,
     };
+    // "Automatic" (App 1 and 2) takes the next pinned app; an extra slot left at "None" stays empty.
+    function focusApps() {
+      const spare = pinned().filter((n) => !state.focusApps.includes(n));
+      return [...new Set(state.focusApps.map((n, i) => n || (i < 2 && spare.shift())).filter(Boolean))];
+    }
     function focusBody(isHome) {
-      const apps = isHome && state.focusAppsOn ? state.focusApps.filter((n, i, all) => n && all.indexOf(n) === i) : [];
+      const apps = isHome && state.focusAppsOn ? focusApps() : [];
       const list = !apps.length ? "" : useGrid() ? appGrid(apps) : `<div class="p-app-list tight">${apps.map(appRow).join("")}</div>`;
       return `${isHome ? "" : `<div class="p-focus-title">Focus</div>`}${list}${state.widgets.map((id) => widget[id]?.() ?? "").join("") || `<p class="p-hint">No widgets yet. Pick up to three in Settings → Focus.</p>`}`;
     }
@@ -205,7 +214,7 @@ window.createPhone = (() => {
     }
     function switcher() {
       const other = state.mainPage === "style" ? "Focus" : "Style";
-      const list = [["home", "Home", state.mainPage === "style" ? "Clock, apps and dock" : "Clock, intentions and scratchpad"], ["left", other, "The page to the left of home"], ["drawer", "All Apps", "A–Z with search"], ["lock", "Lock Screen", "Your clock and next event"]];
+      const list = [["home", "Home", state.mainPage === "style" ? "Clock, apps and dock" : "Clock, intentions and scratchpad"], ["left", other, "The page to the left of home"], ["drawer", "All Apps", "A–Z with search"], state.lockOn && ["lock", "Lock Screen", "Your clock and next event"]].filter(Boolean);
       return `<div class="p-overlay"><div class="p-ov-head"><span>Switch Screen</span><button type="button" data-do="back">Close</button></div>${list.map(([id, t, d]) => `<button class="p-recent" type="button" data-do="go" data-a="${id}"><strong>${t}${state.screen === id ? " · Current" : ""}</strong>${d}</button>`).join("")}</div>`;
     }
 
@@ -213,10 +222,11 @@ window.createPhone = (() => {
     const cap = (t) => `<div class="p-sec-cap">${t}</div>`;
     const hint = (t) => `<p class="p-hint">${t}</p>`;
     const chip = (label, on, attrs) => `<button class="p-chip ${on ? "active" : ""}" type="button" aria-pressed="${on}" ${attrs}>${label}</button>`;
+    const PHOTO = `data-do="say" data-a="On your phone you pick a photo here"`;
     // Rows of joined choices; `rows` says how many sit on each line.
     function chips(key, list, rows = [list.length]) {
       let from = 0;
-      return rows.map((n) => `<div class="p-opts" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${list.slice(from, (from += n)).map(([id, label]) => chip(label, state[key] === id, `data-do="pick" data-a="${key}" data-b="${id}"`)).join("")}</div>`).join("");
+      return rows.map((n) => `<div class="p-opts" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${list.slice(from, (from += n)).map(([id, label]) => chip(label, state[key] === id, id === "custom" ? PHOTO : `data-do="pick" data-a="${key}" data-b="${id}"`)).join("")}</div>`).join("");
     }
     const sw = (key, label, disabled) => `<button class="p-switch-row" type="button" role="switch" aria-checked="${state[key]}" ${disabled ? "disabled" : ""} data-do="flip" data-a="${key}"><span>${label}</span><span class="p-switch ${state[key] ? "on" : ""}"></span></button>`;
     const picker = (id, title, value) => `<button class="p-pick" type="button" aria-haspopup="menu" data-do="picker" data-a="${id}"><small>${title}</small><span>${esc(value)}</span></button>`;
@@ -236,7 +246,7 @@ window.createPhone = (() => {
           <div>${cap("Accent Color")}${chips("accent", [["orange", "Orange"], ["ps2_blue", "PS2 Blue"], ["amber", "Amber"], ["sage", "Sage"]])}</div>
           <div class="p-pair">${sw("grayscale", "E-Ink (Grayscale)")}${sw("use24Hour", "24-Hour Clock")}</div>
           <div class="p-pair p-snug" style="grid-template-columns:minmax(0,39fr) minmax(0,61fr)"><div>${cap("Elements")}<div class="p-opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${element("showTime", "Time")}${element("showDate", "Date")}${element("showTemp", "Temp")}</div></div><div>${cap("Clock Style")}${chips("clockStyle", CLOCKS)}</div></div>
-          <div class="p-pair"><div>${cap("Battery Display")}${chips("batteryDisplay", [["normal", "Normal"], ["line-above", "Line Above"], ["line-below", "Line Below"]], [1, 2])}</div><div>${cap("Home Background")}<div class="p-opts" style="grid-template-columns:1fr 1fr">${chip("None", true, `data-do="none"`)}${chip("Photo", false, `data-do="say" data-a="On your phone you pick a photo here"`)}</div><div class="p-opts">${chip("Choose photo", false, `data-do="say" data-a="On your phone you pick a photo here"`)}</div></div></div>`;
+          <div class="p-pair"><div>${cap("Battery Display")}${chips("batteryDisplay", [["normal", "Normal"], ["line-above", "Line Above"], ["line-below", "Line Below"]], [1, 2])}</div><div>${cap("Home Background")}<div class="p-opts" style="grid-template-columns:1fr 1fr">${chip("None", true, `data-do="none"`)}${chip("Photo", false, PHOTO)}</div><div class="p-opts">${chip("Choose photo", false, PHOTO)}</div></div></div>`;
       },
       focus: () => `<div>${cap("Home Layout")}<div class="p-three">${sw("focusAppsOn", "Apps")}${state.focusAppsOn ? picker("slot0", "App 1", state.focusApps[0] || "Automatic") + picker("slot1", "App 2", state.focusApps[1] || "Automatic") : ""}</div>${state.focusAppsOn ? `<div class="p-pair">${picker("slot2", "Extra 1", state.focusApps[2] || "None")}${picker("slot3", "Extra 2", state.focusApps[3] || "None")}</div>${hint("Shown when Focus is your Main Page.")}` : ""}</div>
         <div class="p-pair">${sw("showScreenTime", "Screen Time")}${sw("showAppUsage", "App Time")}</div>
@@ -247,8 +257,8 @@ window.createPhone = (() => {
       lock: () => `<div>${sw("lockOn", "StyleFocus Lock Screen")}${hint("Shows your themed screen when the phone wakes. Swipe up for your normal PIN or fingerprint.")}</div>
         <div>${cap("Clock Style")}${chips("lockClock", [["home", "Same as Home"], ...CLOCKS], [2, 2])}</div>
         <div>${cap("Show")}<div class="p-pair">${sw("lockDate", "Date")}${sw("lockBattery", "Battery")}</div><div class="p-pair" style="margin-top:0">${sw("lockNext", "Next Event")}${sw("lockCount", "Notifications")}</div></div>
-        <div>${cap("Background")}<div class="p-opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${chip("Theme", true, `data-do="none"`)}${["Home photo", "Own photo"].map((l) => chip(l, false, `data-do="say" data-a="On your phone you pick a photo here"`)).join("")}</div></div>
-        <button class="p-act" type="button" data-do="go" data-a="lock">Preview the lock screen</button>`,
+        <div>${cap("Background")}<div class="p-opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">${chip("Theme", true, `data-do="none"`)}${["Home photo", "Own photo"].map((l) => chip(l, false, PHOTO)).join("")}</div></div>
+        ${state.lockOn ? `<button class="p-act" type="button" data-do="go" data-a="lock">Preview the lock screen</button>` : ""}`,
     };
     const TABS = [["layout", "Layout"], ["display", "Display"], ["focus", "Focus"], ["system", "System"], ["lock", "Lock Screen"]];
     // One half-height, two-column menu for every app choice.
@@ -334,6 +344,7 @@ window.createPhone = (() => {
       screen.className = `phone-screen${eInk() ? " eink" : ""}${overlay === "focus" || overlay === "menu" ? " dimmed" : ""}${isLock ? " locked" : ""}`;
       screen.style.setProperty("--p-scale", state.homeScale / 100); screen.style.setProperty("--p-drawer-scale", state.drawerScale / 100);
       host.dataset.swipe = state.swipe ? "on" : "off";
+      if (live) chassis.setAttribute("aria-label", `${state.label}: live StyleFocus preview`);
       drawTop();
       const iconDock = state.showIcons || !state.showLabels;
       dock.style.display = pages && state.showDock && (!overlay || sheet) ? "" : "none";
@@ -405,9 +416,10 @@ window.createPhone = (() => {
     function lineToEvent(text) {
       const line = (text ?? state.notes.split("\n").find((l) => l.trim()) ?? "").trim();
       const m = line.match(/^(.+?)\s+(today|tomorrow)\s+([01]?\d|2[0-3]):([0-5]\d)$/i);
-      if (!m) return toast(line ? "Opens your calendar with this line filled in" : "Write a line first");
+      const cal = state.calendarApp === "Phone default" ? "" : state.calendarApp;
+      if (!m) return toast(line ? `Opens ${cal || "your calendar"} with this line filled in` : "Write a line first");
       const d = now(); if (m[2].toLowerCase() === "tomorrow") d.setDate(d.getDate() + 1);
-      toast(`New event: ${m[1]} · ${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")} · ${pad(m[3])}:${m[4]}`);
+      toast(`${cal || "New event"}: ${m[1]} · ${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")} · ${pad(m[3])}:${m[4]}`);
     }
     let undoTimer = 0;
     function removeTask(i) {
@@ -443,6 +455,7 @@ window.createPhone = (() => {
       delay(s) { state.delays[state.menuApp] = +s; render(); },
       task(i) { state.tasks[i].done = !state.tasks[i].done; render(); if (state.googleTasks) toast("Google Tasks updated too"); },
       taskMenu(i) { state.taskMenu = state.taskMenu === +i ? null : +i; render(); }, taskEvent(i) { state.taskMenu = null; render(); lineToEvent(state.tasks[i].text); },
+      remind() { state.taskMenu = null; render(); toast(state.remindersApp === "Ask each time" ? "Opens your share menu" : `Opens ${state.remindersApp} with this filled in`); },
       undo() { clearTimeout(undoTimer); if (state.removed) state.tasks.splice(state.removed.index, 0, state.removed.task); state.removed = null; render(); },
       connected() { state.settingsTab = "focus"; open("settings"); const s = $(".open .p-sheet-scroll"); s.scrollTop = s.scrollHeight; },
       lineEvent: () => lineToEvent(), ai: () => toast(`Opens ${state.aiApp} with your note`),
@@ -484,7 +497,14 @@ window.createPhone = (() => {
       const doneEditing = () => { if (state.editing) { state.editing = false; render(); } };
       screen.addEventListener("focusout", (e) => { if (state.editing && e.target.matches("input.p-note")) setTimeout(doneEditing); });
       screen.addEventListener("keydown", (e) => { if (state.editing && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); e.stopPropagation(); return doneEditing(); } if (e.key === "Escape" && (state.overlay || state.taskMenu !== null)) { e.stopPropagation(); back(); } });
-      screen.addEventListener("contextmenu", (e) => { const app = e.target.closest("[data-app]"); if (app) { e.preventDefault(); endPress(); if (state.overlay !== "menu") open("menu", app.dataset.app); } else if (e.target.closest(".p-task")) e.preventDefault(); });
+      screen.addEventListener("contextmenu", (e) => {
+        const app = e.target.closest("[data-app]");
+        if (app || e.target.closest(".p-task")) e.preventDefault();
+        if (!app) return;
+        // Some phones report a long press before our own timer does. The finger is still down, so letting go must not count as a tap.
+        if (press) { endPress(); start = null; dragged = true; }
+        if (state.overlay !== "menu") open("menu", app.dataset.app);
+      });
 
       // Hold an app for its menu, hold an intention to remove it, drag sideways to turn the page, pull a sheet down to close it.
       screen.addEventListener("pointerdown", (e) => {

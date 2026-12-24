@@ -133,6 +133,9 @@ const sizeJob = async ([name, w, h, touch]) => {
       await page.evaluate((x) => { const row = document.querySelector("#phones"), u = row.querySelector(`[data-phone="${x}"]`); row.scrollTo({ left: u.offsetLeft - row.offsetLeft - (row.clientWidth - u.offsetWidth) / 2, behavior: "smooth" }); }, n);
       await page.waitForTimeout(900); const on = await activeTab(page), [at] = await centred(); if (on !== at || at !== n) out.push(`swiped to ${n}: shows ${at}, "${on}" marked`);
     }
+    // A finger that takes over while a tab press is still sliding the row.
+    await page.evaluate(() => { const row = document.querySelector("#phones"); document.querySelector('#phone-tabs [data-phone="home"]').click(); row.dispatchEvent(new Event("touchstart")); row.scrollTo({ left: 0, behavior: "instant" }); row.dispatchEvent(new Event("touchend")); });
+    await page.waitForTimeout(900); const on = await activeTab(page), [at] = await centred(); if (on !== at) out.push(`tab, then a swipe at once: shows ${at}, "${on}" marked`);
     return out;
   });
   if (w < 760) await check(name, "tapping a phone at the edge brings it to the middle", async () => {
@@ -198,12 +201,14 @@ const pressJob = async ([name, w, h, touch]) => {
   await check(at, "mood button", async () => {
     const out = [], seen = new Set([look(await states(page))]);
     for (let i = 0; i < 4; i++) { const before = look(await states(page)); await page.locator("#shuffle").click(); await page.waitForTimeout(900); const after = look(await states(page)); if (after === before) out.push(`press ${i + 1} changed nothing`); seen.add(after); }
+    const kept = await page.evaluate(async () => { document.querySelector("#shuffle").click(); document.querySelector('[data-control="theme"] [data-value="matte"]').click(); await new Promise((ok) => setTimeout(ok, 500)); return window.phones[document.querySelector("#phones .selected").dataset.phone].state.theme; });
+    if (kept !== "matte") out.push(`a theme pressed right after it is overwritten by ${kept}`);
     return { note: `${seen.size - 1} different looks in 4 presses`, problems: out };
   });
   await check(at, "mood cards", async () => {
     const out = [], moods = await page.evaluate(() => [...document.querySelectorAll("#moods button[data-mood]")].map((b) => b.dataset.mood)), looks = new Set();
     if (!moods.length) out.push("no mood cards");
-    for (const m of moods) { const b = page.locator(`#moods button[data-mood="${m}"]`); await b.scrollIntoViewIfNeeded(); const before = look(await states(page)); await b.click(); await page.waitForTimeout(1100); const after = look(await states(page)); looks.add(after); if (after === before) out.push(`${m}: nothing changed`); }
+    for (const m of moods) { const b = page.locator(`#moods button[data-mood="${m}"]`); await b.scrollIntoViewIfNeeded(); const before = look(await states(page)); await b.click(); await page.waitForTimeout(1100); const after = look(await states(page)); looks.add(after); if (after === before) out.push(`${m}: nothing changed`); const [name, read] = await page.evaluate(() => { const u = document.querySelector("#phones .selected"); return [u.querySelector(".unit-name").textContent, u.querySelector(".phone-chassis").getAttribute("aria-label")]; }); if (!read.startsWith(name)) out.push(`${name} is still read out as "${read}"`); }
     return { note: `${moods.length} moods, ${looks.size} looks`, problems: out };
   });
   await check(at, "pictures can't be tabbed into", () => page.evaluate(() => [...document.querySelectorAll("#moods .phone-screen, #does .phone-screen")].filter((s) => !s.closest("[inert]") && s.querySelector("button, input, textarea, a[href]")).map((s) => `${s.closest("[data-mood]")?.dataset.mood || ".show"} has live buttons inside`)));
@@ -230,6 +235,11 @@ const pressJob = async ([name, w, h, touch]) => {
       await page.waitForTimeout(400);
       if (!(await root.locator('.p-sheet-root.open[data-kind="menu"]').count())) out.push("holding an app opened no menu");
       else { await root.locator(".p-nav-btn").last().click(); await gone("app menu"); }
+      if (touch) {
+        const cdp = await page.context().newCDPSession(page); await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await page.waitForTimeout(150);
+        await page.evaluate(([a, b]) => document.elementFromPoint(a, b).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true })), [x, y]); await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await page.waitForTimeout(400);
+        if (!(await root.locator('.p-sheet-root.open[data-kind="menu"]').count())) out.push("letting go after an early long press closed the menu again"); else { await root.locator(".p-nav-btn").last().click(); await gone("app menu"); }
+      }
       return out;
     });
   }
@@ -305,6 +315,58 @@ const keyboardJob = async () => {
     return out;
   });
   await page.context().close();
+  for (const w of [390, 700]) {
+    const page = await open(w, 900, 0);
+    await check("keyboard", `the controls follow Tab from phone to phone, ${w}px wide`, async () => {
+      const out = [];
+      for (const [key, at] of [["Tab", ".p-navbar button:last-child"], ["Shift+Tab", ".p-top-actions button"]]) {
+        await pick(page, "home"); await host(page, "home").locator(at).first().evaluate((b) => b.focus({ preventScroll: true })); await page.keyboard.press(key); await page.waitForTimeout(800);
+        const [on, inside, off] = await page.evaluate(() => { const u = document.activeElement.closest("#phones .unit"), r = u.getBoundingClientRect(); return [document.querySelector("#phones .selected").dataset.phone, u.dataset.phone, Math.round(r.left + r.width / 2 - innerWidth / 2)]; });
+        if (inside === "home" || on !== inside || Math.abs(off) > 4) out.push(`${key}: in ${inside}, ${off}px off the middle, controls on ${on}`);
+      }
+      return out;
+    });
+    await page.context().close();
+  }
+};
+// Every setting inside the phone has to change something you can look at, or say something, on one home page or the other.
+const insideJob = async () => {
+  const page = await open(1440, 900, 0);
+  await check("phone settings", "every one changes something", () => page.evaluate(() => {
+    const box = document.createElement("div"); box.style.width = "322px"; document.body.append(box);
+    const bases = [{}, { mainPage: "focus", theme: "matte", accent: "sage", typo: "bold", clockStyle: "split", lockClock: "words", batteryDisplay: "line-below", alignment: "center", recentsBg: "black", widgets: ["scratchpad", "calendar", "intentions"] }];
+    const make = (base) => { box.innerHTML = "<div></div>"; return createPhone(box.firstChild, { fixedNow: new Date(2026, 0, 5, 17, 42).getTime(), ...base }); };
+    const press = (p, sel) => { const b = p.el.querySelector(sel), said = p.el.querySelector(".p-toast"); said.textContent = ""; b?.click(); return said.textContent; };
+    const settings = (p, tab) => { p.state.settingsTab = tab; p.open("settings"); return [...p.el.querySelectorAll(".p-sheet-scroll [data-do]")]; };
+    const tour = (p) => {
+      const seen = [], look = () => seen.push([p.el.className, JSON.stringify(p.el.dataset), ...[".p-top-actions", ".p-viewport", ".p-dock"].map((s) => p.el.querySelector(s).outerHTML)].join("").replaceAll(' style=""', ""));
+      for (const at of ["home", "left", "drawer", "lock"]) { p.go(at); look(); }
+      p.open("recents"); look(); p.go(p.state.mainPage === "focus" ? "home" : "left");
+      seen.push(press(p, '[data-do="lineEvent"]'), press(p, '[data-do="ai"]'), press(p, '[data-do="taskMenu"]'), press(p, '[data-do="remind"]')); p.go("home");
+      return seen.join("\n");
+    };
+    const pressed = new Set(), works = new Set();
+    for (const base of bases) {
+      const p = make(base), before = tour(p); settings(p, "system"); if (tour(p) !== before) return "the check itself isn't steady";
+      for (const tab of ["layout", "display", "focus", "system", "lock"]) for (let i = 0, n = settings(make(base), tab).length; i < n; i++) {
+        const p = make(base), b = settings(p, tab)[i], { do: act, a = "", b: value = "" } = b.dataset, id = `${tab} ${a} ${value}`.trim(), said = p.el.querySelector(".p-toast");
+        if (act === "go" || b.matches(".active")) continue;
+        said.textContent = ""; b.click(); [...p.el.querySelectorAll(".p-menu button")].pop()?.click();
+        pressed.add(id); if (said.textContent || tour(p) !== before) works.add(id);
+      }
+    }
+    box.remove();
+    // Android draws its own recent-apps screen, so that one can't be shown here.
+    return { note: `${pressed.size} settings`, problems: [...pressed].filter((id) => !works.has(id) && !/recentsBg (default|black)$/.test(id)) };
+  }));
+  await check("phone settings", "one very long word stays inside", () => page.evaluate(() => {
+    const word = "W".repeat(80), out = [], fits = (what, el, edge) => { const r = document.createRange(); r.selectNodeContents(el); const by = Math.round(r.getBoundingClientRect().right - edge); if (by > 0) out.push(`${what} runs ${by}px too far`); };
+    window.phones.focus.set({ mainPage: "focus", tasks: [{ text: word, done: false }] }, { home: true }); const el = window.phones.focus.el;
+    fits("an intention", el.querySelector(".p-task span:last-child"), el.querySelector(".p-task-row .p-more").getBoundingClientRect().left);
+    for (const alignment of ["left", "center"]) { window.phones.home.set({ mode: "minimal", alignment, intention: word + word }, { home: true }); fits(`the line under the clock (${alignment})`, window.phones.home.el.querySelector(".p-note"), window.phones.home.el.getBoundingClientRect().right); }
+    return out;
+  }));
+  await page.context().close();
 };
 // Presses every control in every mood and compares pictures of the phone: a button that seems to do nothing is a fault.
 const deadJob = async (moods) => {
@@ -356,7 +418,7 @@ const calmJob = async () => {
   await calm.context().close();
 };
 const sizes = SIZES.map((size) => [size[0], () => sizeJob(size)]);
-const controls = [["phone-390", () => pressJob(SIZES[2])], ["laptop-1440", () => pressJob(SIZES[10])], ["phone-390x664", seeJob], ["keyboard", keyboardJob], ["reduced motion", calmJob], ["large text", bigTextJob], ...[["dusk", "midnight", "paper", "terminal"], ["fog", "arcade", "ember", "blank"]].map((m) => [`moods ${m[0]}`, () => deadJob(m)])];
+const controls = [["phone-390", () => pressJob(SIZES[2])], ["laptop-1440", () => pressJob(SIZES[10])], ["phone-390x664", seeJob], ["keyboard", keyboardJob], ["phone settings", insideJob], ["reduced motion", calmJob], ["large text", bigTextJob], ...[["dusk", "midnight", "paper", "terminal"], ["fog", "arcade", "ember", "blank"]].map((m) => [`moods ${m[0]}`, () => deadJob(m)])];
 await together([...(runs("controls") ? controls : []), ...(runs("sizes") ? sizes : [])]);
 
 /* ---------- speed: one at a time, with nothing else running, or the numbers mean nothing ---------- */

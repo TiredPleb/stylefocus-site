@@ -4,7 +4,7 @@ import Cocoa
 import WebKit
 
 let site = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "."), pictures = NSTemporaryDirectory() + "sf-shots/"
-let sizes: [(String, CGFloat, CGFloat)] = [("iphone-320", 320, 568), ("iphone-390", 390, 844), ("ipad-820", 820, 1180), ("mac-1440", 1440, 900)]
+let sizes: [(String, CGFloat, CGFloat)] = [("iphone-320", 320, 568), ("iphone-390", 390, 844), ("fold-700", 700, 900), ("ipad-820", 820, 1180), ("mac-1440", 1440, 900)]
 let watch = "window.__errors = []; addEventListener('error', (e) => __errors.push(e.message || 'could not load ' + (e.target.src || e.target.href)), true); addEventListener('unhandledrejection', (e) => __errors.push(String(e.reason)));"
 let checks = #"""
 const out = [], check = (what, ok, more = "") => out.push(`${ok ? "PASS" : "FAIL"}  ${what}${ok ? "" : `: ${more}`}`), wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -22,6 +22,9 @@ for (const typo of ["clean", "readable", "retro", "bold"]) for (const clockStyle
 }
 check("every text and clock style tried at 12:27", true);
 $('#phone-tabs [data-phone="minimal"]').click(); await wait(1000); check("a tab brings its phone to the middle", $(".unit.selected").dataset.phone === "minimal" && Math.abs(offCentre()) < 4, `${offCentre()}px off`);
+$('#phone-tabs [data-phone="home"]').click(); await wait(900); $('#phone-tabs [data-phone="home"]').focus({ preventScroll: true }); all(".p-navbar button", phones.focus.el).pop().focus(); await wait(900);
+check("the controls follow the keyboard into another phone", $(".unit.selected").dataset.phone === "focus" && Math.abs(offCentre()) < 4, `controls on ${$(".unit.selected").dataset.phone}, ${offCentre()}px off`);
+$('#phone-tabs [data-phone="minimal"]').click(); await wait(900);
 $("#shuffle").click(); await wait(900); check("the mood button dresses all three", ["ps2", "ps1", "matte"].every((t) => Object.values(phones).some((p) => p.state.theme === t)));
 phones.minimal.open("settings"); await wait(500); check("settings open inside the phone", !!$('[data-phone="minimal"] .p-sheet-root.open')); phones.minimal.go("home");
 $("#does").scrollIntoView({ behavior: "instant" }); await wait(700); check("every tile is drawn", all(".tile").length > 0 && all(".tile").every((t) => $(".phone-screen", t)));
