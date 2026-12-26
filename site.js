@@ -42,6 +42,10 @@
     all("[data-control]").forEach((group) => all("button", group).forEach((b) => mark(b, s[group.dataset.control] === b.dataset.value)));
     all("[data-toggle]").forEach((b) => mark(b, !!s[b.dataset.toggle]));
     $('[data-control="accent"]').parentElement.classList.toggle("off", s.grayscale);
+    // The page beside the main one is whichever of the two isn't the main page, as in the app.
+    const beside = $('[data-control="screen"] [data-value="left"]'), name = s.mainPage === "style" ? "Focus" : "Style";
+    beside.textContent = name; beside.title = `${name} page`; beside.setAttribute("aria-label", `${name} page`);
+    $('[data-control="screen"] [data-value="lock"]').hidden = !s.lockOn;
   }
   function select(id) { if (id !== selected) { selected = id; sync(); } }
 
@@ -69,6 +73,7 @@
 
   all("[data-control] button").forEach((b) => b.addEventListener("click", () => {
     const key = b.parentElement.dataset.control, patch = { [key]: b.dataset.value };
+    if (key === "screen") return phones[selected].go(b.dataset.value);
     if (key === "theme") patch.matteBlack = false;
     if (key === "accent") patch.grayscale = false;
     if (key === "clockStyle") patch.showTime = true;
@@ -86,7 +91,7 @@
     units.forEach((u, i) => wear(u.dataset.phone, SETS[set][i], i * 110));
   });
 
-  // On a phone only one setting shows at a time, so the phone you are changing stays in sight.
+  // On a phone only one setting shows at a time, so the phone you are changing stays in sight. Theme is open first.
   const rows = all(".control-row").slice(1), picks = document.createElement("div");
   picks.className = "control-picks";
   const openRow = (at) => { rows.forEach((r, i) => r.classList.toggle("open", i === at)); all("button", picks).forEach((b, i) => mark(b, i === at)); };
@@ -97,7 +102,7 @@
     picks.append(b);
   });
   rows[0].before(picks);
-  openRow(0);
+  openRow(1);
 
   /* ---------- on a phone: swipe between the three ---------- */
   const centre = (unit) => unit.offsetLeft - (row.clientWidth - unit.offsetWidth) / 2;

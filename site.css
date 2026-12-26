@@ -133,6 +133,8 @@ footer { padding-top: 1.1rem; padding-bottom: calc(1.5rem + env(safe-area-inset-
   .tile-view { --fade: linear-gradient(#000 calc(100% - 6.5rem), transparent calc(100% - 2.5rem)); }
   .tile-name { padding: 0 0.8rem 0.65rem; font-size: 0.95rem; }
 }
-@media (max-width: 359px) { .demo-controls { padding: 0.5rem 0.4rem 0.6rem; } .control-picks button { font-size: 0.74rem; } }
+@media (max-width: 374px) { .demo-controls { padding: 0.5rem 0.4rem 0.6rem; } .control-picks button { font-size: 0.74rem; } }
+/* Seven no longer fit on one line here: four and three. */
+@media (max-width: 359px) { .control-picks button { flex-basis: 24%; min-width: min-content; } }
 @media (min-width: 560px) and (max-width: 759px) { .moods, .shows { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

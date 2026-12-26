@@ -64,7 +64,7 @@
 .phone-screen.dimmed .p-top::after { opacity: 0.32; }
 .p-camera-hole { grid-column: 2; width: calc(11 * var(--u)); height: calc(11 * var(--u)); border-radius: 50%; background: #0a0a0c; border: calc(1.5 * var(--u)) solid #27272a; box-shadow: inset 0 0 calc(3 * var(--u)) #1e293b; }
 .p-top-actions { justify-self: end; display: flex; align-items: center; gap: calc(4 * var(--u)); color: var(--p-muted); }
-.phone-screen.locked .p-top-actions { visibility: hidden; }
+.phone-screen.locked .p-top-actions, .phone-screen.recents .p-top-actions { visibility: hidden; }
 .p-batt-pct { font-size: calc(10.5 * var(--u)); margin-right: calc(2 * var(--u)); font-variant-numeric: tabular-nums; }
 .phone-screen .p-icon-btn { position: relative; min-width: calc(28 * var(--u)); height: calc(28 * var(--u)); padding: 0 calc(4 * var(--u)); border-radius: calc(99 * var(--u)); color: var(--p-muted); display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s ease, color 0.15s ease; }
 .p-icon-btn::before, .p-nav-btn::before { content: ""; position: absolute; inset: calc(-9 * var(--u)) calc(-2 * var(--u)); }
@@ -179,10 +179,8 @@
 .phone-screen .p-rail button { width: 100%; text-align: center; font-size: calc(9.5 * var(--u)); line-height: calc(17 * var(--u)); color: var(--p-muted); }
 .p-empty { font-size: calc(12 * var(--u)); color: var(--p-muted); text-align: center; padding: calc(24 * var(--u)) 0; }
 
-/* ---------- pause, block, switcher, lock ---------- */
+/* ---------- pause, block, lock ---------- */
 .p-overlay { height: 100%; padding: calc(12 * var(--u)) calc(22 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(9 * var(--u)); }
-.p-ov-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: calc(4 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 600; }
-.phone-screen .p-ov-head button { color: var(--p-muted); font-size: calc(12 * var(--u)); font-weight: 400; padding: calc(6 * var(--u)); }
 .p-ov-mid { text-align: center; margin: auto 0; display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
 .p-ov-tag { font-size: calc(12 * var(--u)); font-weight: 500; color: var(--p-accent); }
 .p-ov-big { font-size: calc(50 * var(--u)); font-weight: 300; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-family: var(--f-display); }
@@ -190,8 +188,6 @@
 .p-ov-mid strong.big { font-size: calc(20 * var(--u)); }
 .p-ov-mid p { font-size: calc(12 * var(--u)); line-height: 1.45; color: var(--p-muted); max-width: calc(210 * var(--u)); margin: 0 auto; }
 .p-ov-actions { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
-.phone-screen .p-recent { border: 1px solid var(--p-border); background: var(--p-card); border-radius: calc(12 * var(--u)); padding: calc(11 * var(--u)) calc(13 * var(--u)); font-size: calc(11 * var(--u)); color: var(--p-muted); }
-.phone-screen .p-recent strong { display: block; font-size: calc(12.5 * var(--u)); font-weight: 600; color: var(--p-fg); }
 .phone-screen .p-cta { width: 100%; min-height: calc(38 * var(--u)); flex-shrink: 0; border-radius: calc(99 * var(--u)); background: var(--p-accent); color: var(--p-on); font-weight: 600; font-size: calc(12.5 * var(--u)); text-align: center; }
 .phone-screen .p-ghost { width: 100%; min-height: calc(38 * var(--u)); flex-shrink: 0; border-radius: calc(99 * var(--u)); border: 1px solid var(--p-border); font-size: calc(12 * var(--u)); font-weight: 500; text-align: center; }
 .p-cta[hidden] { display: none; }
@@ -206,6 +202,38 @@
 .p-lock-count { margin-top: calc(10 * var(--u)); font-size: calc(12 * var(--u)); color: var(--p-accent); }
 .phone-host[data-swipe="off"] .p-lock { touch-action: auto; }
 .phone-screen .p-unlock { margin: auto auto 0; padding: calc(14 * var(--u)); font-family: var(--f-sans); font-size: calc(12 * var(--u)); color: var(--p-muted); display: flex; align-items: center; gap: calc(7 * var(--u)); }
+
+/* ---------- Android's recent apps: its own colours whatever the theme is, over the background you chose ---------- */
+.phone-screen.recents { --p-bg: #000000; --p-fg: #f4f4f5; --p-muted: #e4e4e7; --p-accent: #ffffff; }
+.phone-screen.bg-default { background: radial-gradient(95% 44% at 92% 4%, #9cc0d2, transparent), radial-gradient(120% 52% at 0% 46%, #3f6f8c, transparent), radial-gradient(100% 46% at 88% 102%, #7f86b8, transparent), #1f3346; }
+.phone-screen.bg-custom { background: #2a1a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 638' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23241a4a'/%3E%3Cstop offset='.4' stop-color='%237b3f7d'/%3E%3Cstop offset='.66' stop-color='%23e0736b'/%3E%3Cstop offset='.82' stop-color='%23f9bd74'/%3E%3C/linearGradient%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23fff0c4' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23ffd08a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0h300v638H0z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='34' cy='34' r='1.3' opacity='.8'/%3E%3Ccircle cx='88' cy='66' r='1' opacity='.6'/%3E%3Ccircle cx='214' cy='78' r='1.2' opacity='.7'/%3E%3Ccircle cx='262' cy='30' r='1.5' opacity='.85'/%3E%3Ccircle cx='274' cy='132' r='1.1' opacity='.55'/%3E%3Ccircle cx='22' cy='112' r='1' opacity='.5'/%3E%3C/g%3E%3Ccircle cx='246' cy='486' r='92' fill='url(%23g)'/%3E%3Ccircle cx='246' cy='486' r='27' fill='%23ffeab8'/%3E%3Cpath fill='%238d4a7c' d='M0 530l44-34 40 26 52-44 58 50 40-24 66 40v94H0z'/%3E%3Cpath fill='%2354305f' d='M0 566l62-32 54 30 60-38 62 40 62-28v100H0z'/%3E%3Cpath fill='%232a1a3d' d='M0 604l74-28 70 24 78-30 78 26v42H0z'/%3E%3C/svg%3E") center / cover; }
+.p-recents { height: 100%; padding: calc(12 * var(--u)) 0 calc(18 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; animation: p-recents 0.24s cubic-bezier(0, 0, 0.2, 1); }
+.p-recents p { margin: auto; font-size: calc(13 * var(--u)); }
+@keyframes p-recents { from { transform: scale(1.1); opacity: 0; } }
+/* Right to left, so the newest app is in the middle and the older ones wait to its left, as on the phone. */
+.p-cards { direction: rtl; width: 100%; padding: calc(4 * var(--u)) 0 calc(30 * var(--u)); display: flex; gap: calc(14 * var(--u)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
+.p-cards::before, .p-cards::after { content: ""; flex: 0 0 calc(43 * var(--u)); }
+.phone-screen .p-recent { direction: ltr; flex: 0 0 calc(186 * var(--u)); scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: calc(9 * var(--u)); border-radius: calc(18 * var(--u)); }
+.p-shot { width: 100%; height: calc(388 * var(--u)); padding: calc(15 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(9 * var(--u)); overflow: hidden; border-radius: calc(18 * var(--u)); background: #18191d; box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(0, 0, 0, 0.32); text-align: left; }
+.p-shot b { font-size: calc(13 * var(--u)); font-weight: 600; margin-bottom: calc(3 * var(--u)); }
+.p-shot i { display: block; flex-shrink: 0; height: calc(7 * var(--u)); border-radius: calc(4 * var(--u)); background: rgba(255, 255, 255, 0.16); }
+.p-shot .on { background: var(--c); }
+.p-shot .tall { height: calc(38 * var(--u)); border-radius: calc(9 * var(--u)); }
+.p-shot .you, .p-shot .me { height: calc(27 * var(--u)); border-radius: calc(13 * var(--u)); }
+.p-shot .me { align-self: flex-end; background: var(--c); opacity: 0.75; }
+.p-sk-gap { height: calc(4 * var(--u)); }
+.p-sk-row { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(6 * var(--u)) 0; }
+.p-sk-row > i { width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: 50%; }
+.p-sk-row > span { flex: 1; display: grid; gap: calc(6 * var(--u)); }
+.p-sk-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(8 * var(--u)); }
+.p-sk-days i { height: auto; aspect-ratio: 1; border-radius: 50%; }
+.p-sk-art { flex-shrink: 0; aspect-ratio: 1; margin-bottom: calc(5 * var(--u)); border-radius: calc(12 * var(--u)); background: radial-gradient(90% 90% at 82% 14%, rgba(255, 255, 255, 0.55), transparent 60%), radial-gradient(120% 90% at 10% 100%, rgba(0, 0, 0, 0.55), transparent 70%), var(--c); }
+.p-sk-art.wide { aspect-ratio: 3 / 2; }
+.p-shot .p-sk-played { background: linear-gradient(90deg, var(--c) 38%, rgba(255, 255, 255, 0.16) 0); height: calc(4 * var(--u)); }
+.p-sk-keys { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); padding-top: calc(6 * var(--u)); }
+.p-sk-keys i { width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: 50%; }
+.p-shot .p-sk-keys i:nth-child(2) { width: calc(38 * var(--u)); height: calc(38 * var(--u)); background: linear-gradient(90deg, transparent 38%, #18191d 0 45%, transparent 0 55%, #18191d 0 62%, transparent 0) center / 100% 34% no-repeat #f4f4f5; }
+.phone-screen .p-close-all { min-height: calc(34 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(99 * var(--u)); background: rgba(40, 42, 50, 0.62); font-size: calc(12.5 * var(--u)); font-weight: 500; }
 
 /* ---------- sheets: they slide inside the launcher, 260 ms up and 180 ms down, and the page behind stays put ---------- */
 .p-sheet-root { position: absolute; inset: 0; z-index: 35; overflow: hidden; }

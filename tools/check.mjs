@@ -356,8 +356,7 @@ const insideJob = async () => {
       }
     }
     box.remove();
-    // Android draws its own recent-apps screen, so that one can't be shown here.
-    return { note: `${pressed.size} settings`, problems: [...pressed].filter((id) => !works.has(id) && !/recentsBg (default|black)$/.test(id)) };
+    return { note: `${pressed.size} settings`, problems: [...pressed].filter((id) => !works.has(id)) };
   }));
   await check("phone settings", "one very long word stays inside", () => page.evaluate(() => {
     const word = "W".repeat(80), out = [], fits = (what, el, edge) => { const r = document.createRange(); r.selectNodeContents(el); const by = Math.round(r.getBoundingClientRect().right - edge); if (by > 0) out.push(`${what} runs ${by}px too far`); };
@@ -368,23 +367,100 @@ const insideJob = async () => {
   }));
   await page.context().close();
 };
+// How many dots of two pictures differ clearly. `lab` is an empty page to compare them in.
+const differ = (lab, a, b) => lab.evaluate(async (list) => {
+  const [x, y] = await Promise.all(list.map(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; }));
+  let n = 0; for (let i = 0; i < x.length; i++) if (Math.abs(x[i] - y[i]) > 24) n++; return n;
+}, [a, b]);
+/* ---------- the ||| button: Android's recent apps, with the chosen background behind them ---------- */
+const recentsJob = async ([size, w, h, touch]) => {
+  const page = await open(w, h, touch), name = `recents ${w}`, lab = await (await browser.newContext()).newPage();
+  const press = async (locator, wait = 450) => { await (touch ? locator.tap() : locator.click()); await page.waitForTimeout(wait); };
+  const at = (phone) => ({ root: host(page, phone), button: host(page, phone).locator('.p-navbar [data-do="recents"]'), state: () => page.evaluate((n) => { const { screen, overlay, recent, theme } = window.phones[n].state; return { screen, overlay, recent, theme }; }, phone) });
+  // Where the card of an app sits, in pixels from the middle of its phone.
+  const off = (phone, app) => page.evaluate(([n, a]) => { const s = window.phones[n].el.getBoundingClientRect(), r = window.phones[n].el.querySelector(`.p-recent[data-a="${a}"]`).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - s.left - s.width / 2); }, [phone, app]);
+  await check(name, "it is Android's screen, on every phone", async () => {
+    const out = [];
+    for (const phone of NAMES) {
+      const { root, button, state } = at(phone);
+      if (w < 760) await pick(page, phone);
+      await page.evaluate((n) => window.phones[n].go("drawer"), phone); await press(button);
+      const seen = await page.evaluate((n) => {
+        const el = window.phones[n].el, box = el.getBoundingClientRect(), view = el.querySelector(".p-viewport"), hidden = (s) => { const e = el.querySelector(s), c = getComputedStyle(e); return c.display === "none" || c.visibility === "hidden"; };
+        const wide = [...el.querySelectorAll(".p-recent:first-child b, .p-close-all")].filter((e) => { const r = document.createRange(); r.selectNodeContents(e); const t = r.getBoundingClientRect(); return !t.width || t.right > box.right - 4 || t.left < box.left + 4 || t.bottom > box.bottom; }).map((e) => e.textContent);
+        return { menu: /switch screen/i.test(el.textContent + el.innerHTML), own: [".p-top-actions", ".p-dock"].filter((s) => !hidden(s)), wide, tall: view.scrollHeight > view.clientHeight + 2, cards: el.querySelectorAll(".p-recent").length };
+      }, phone);
+      const { recent } = await state(), middle = await off(phone, recent[0]);
+      if (seen.menu) out.push(`${phone}: the invented menu is back`);
+      if (seen.own.length) out.push(`${phone}: StyleFocus's own ${seen.own.join(" and ")} on Android's screen`);
+      if (seen.wide.length || seen.tall) out.push(`${phone}: doesn't fit (${seen.wide.join(", ") || "too tall"})`);
+      if (seen.cards !== recent.length || Math.abs(middle) > 3) out.push(`${phone}: ${seen.cards} cards, the newest ${middle}px off the middle`);
+      await press(button); const back = await state(); if (back.overlay || back.screen !== "drawer") out.push(`${phone}: a second press leaves you on ${back.overlay || back.screen}`);
+      await page.evaluate((n) => window.phones[n].go("home"), phone);
+    }
+    return out;
+  });
+  const { root, button, state } = at("home");
+  if (w < 760) await pick(page, "home");
+  await check(name, "each Recents Background is a different picture", async () => {
+    const shots = {}, out = [];
+    for (const value of ["custom", "black", "default"]) {
+      await press(root.locator('[data-do="settings"]')); await press(root.locator(`[data-a="recentsBg"][data-b="${value}"]`), 150);
+      if (!(await root.locator(`[data-a="recentsBg"][data-b="${value}"]`).getAttribute("class")).includes("active")) out.push(`${value} can't be chosen`);
+      await press(button, 700); shots[value] = (await root.locator(".phone-screen").screenshot()).toString("base64"); await press(root.locator('[data-do="home"].p-nav-btn'));
+    }
+    const all = await lab.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); return i.width * i.height * 4; }, shots.black), changed = [];
+    for (const [a, b] of [["custom", "black"], ["custom", "default"], ["black", "default"]]) { const part = (await differ(lab, shots[a], shots[b])) / all; changed.push(`${Math.round(part * 100)}%`); if (part < 0.12) out.push(`${a} and ${b} look alike`); }
+    return { note: `${changed.join(", ")} of the picture changes`, problems: out };
+  });
+  await check(name, "cards open apps, slide, and close", async () => {
+    const out = [], said = () => root.locator(".p-toast").textContent();
+    await press(root.locator('.p-viewport [data-app="Notes"]')); await press(button);
+    let s = await state(); if (s.recent[0] !== "Notes" || Math.abs(await off("home", "Notes")) > 3) out.push(`opened Notes, but ${s.recent[0]} comes first`);
+    // One slide shows an older card, and never moves the row of phones as well.
+    const box = await root.locator(".p-cards").boundingBox(), y = box.y + box.height / 2, from = box.x + box.width * 0.3, to = from + box.width * 0.45, row = () => page.evaluate(() => document.querySelector("#phones").scrollLeft), before = await row();
+    if (touch) { const cdp = await page.context().newCDPSession(page), t = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] }); await t("touchStart", from); for (let i = 1; i <= 10; i++) { await t("touchMove", from + ((to - from) * i) / 10); await page.waitForTimeout(16); } await t("touchEnd"); }
+    else { await page.mouse.move(from, y); await page.mouse.down(); await page.mouse.move(to, y, { steps: 8 }); await page.mouse.up(); }
+    await page.waitForTimeout(900); s = await state();
+    if (s.overlay !== "recents") out.push("sliding the cards opened something"); else if (Math.abs(await off("home", s.recent[0])) < 20) out.push("the cards don't slide");
+    if (Math.abs((await row()) - before) > 2) out.push("the phones move along with the cards");
+    // Pauses are StyleFocus's own: from here Android opens the app at once.
+    if (s.overlay === "recents") { const middle = await page.evaluate(() => { const el = window.phones.home.el, s = el.getBoundingClientRect(); return [...el.querySelectorAll(".p-recent")].sort((a, b) => { const d = (e) => { const r = e.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - s.left - s.width / 2); }; return d(a) - d(b); })[0].dataset.a; }); await press(root.locator(`.p-recent[data-a="${middle}"]`)); s = await state(); if (s.overlay || s.recent[0] !== middle || (await said()) !== `Opens ${middle}`) out.push(`a tap on ${middle}: "${await said()}", ${s.overlay} open`); }
+    await press(button); await press(root.locator(".p-close-all")); s = await state(); if (s.overlay || s.screen !== "home" || s.recent.length) out.push("Close all doesn't close them and go home");
+    await press(button); if (!/No recent apps/.test(await root.locator(".p-recents").textContent())) out.push("nothing says there are no recent apps");
+    // A new look can't be seen on Android's screen, so the launcher comes back.
+    await reveal(page, '[data-control="theme"] [data-value="ps1"]'); await press(page.locator('[data-control="theme"] [data-value="ps1"]')); s = await state(); if (s.overlay || s.theme !== "ps1") out.push("a theme pressed now shows nothing");
+    return out;
+  });
+  await check(name, "every screen can be reached from the page itself", async () => {
+    const out = [];
+    for (const phone of NAMES) {
+      await pick(page, phone);
+      for (const [value, sign] of [["left", phone === "focus" ? ".p-home:not(:has(.p-chrome)) .p-app-list" : ".p-focus-title"], ["drawer", ".p-drawer"], ["lock", ".p-lock"], ["home", ".p-chrome"]]) {
+        const pill = page.locator(`[data-control="screen"] [data-value="${value}"]`); await reveal(page, `[data-control="screen"] [data-value="${value}"]`); await press(pill);
+        if (!(await host(page, phone).locator(sign).count()) || (await pill.getAttribute("aria-pressed")) !== "true") out.push(`${phone}: ${value}`);
+      }
+      const label = await page.locator('[data-control="screen"] [data-value="left"]').textContent(); if (label !== (phone === "focus" ? "Style" : "Focus")) out.push(`${phone}: the page beside the main one is called ${label}`);
+    }
+    await page.evaluate(() => window.phones.minimal.set({ lockOn: false })); if (await page.locator('[data-control="screen"] [data-value="lock"]').isVisible()) out.push("Lock is offered with the lock screen switched off");
+    return out;
+  });
+  await check(name, "no errors after all that", () => page.problems);
+  await page.context().close(); await lab.context().close();
+};
 // Presses every control in every mood and compares pictures of the phone: a button that seems to do nothing is a fault.
 const deadJob = async (moods) => {
   const page = await open(1440, 1000, 0, { reducedMotion: "reduce", deviceScaleFactor: 1 }), screen = host(page, "home").locator(".phone-screen"), name = `moods ${moods[0]}`, noon = new Date(2026, 0, 5, 17, 42).getTime();
   await page.addStyleTag({ content: "* { caret-color: transparent !important; }" });
   const lab = await (await browser.newContext()).newPage(), shot = async () => (await screen.screenshot()).toString("base64");
-  const differ = (a, b) => lab.evaluate(async (list) => {
-    const [x, y] = await Promise.all(list.map(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; }));
-    let n = 0; for (let i = 0; i < x.length; i++) if (Math.abs(x[i] - y[i]) > 24) n++; return n;
-  }, [a, b]);
   await check(name, `every button changes the phone (${moods.join(", ")})`, async () => {
     const out = []; let pressed = 0;
     for (const mood of moods) {
       const wear = () => page.evaluate(([m, t]) => { document.querySelector(`[data-mood="${m}"]`).click(); window.phones.home.set({ fixedNow: t }); scrollTo({ top: 0, behavior: "instant" }); }, [mood, noon]);
-      await wear(); const base = await shot(); await wear(); const idle = await differ(base, await shot()); if (idle > 25) out.push(`${mood}: the pictures aren't steady (${idle})`);
+      await wear(); const base = await shot(); await wear(); const idle = await differ(lab, base, await shot()); if (idle > 25) out.push(`${mood}: the pictures aren't steady (${idle})`);
       const buttons = await page.evaluate(() => [...document.querySelectorAll("[data-control] button, [data-toggle]")].map((b, i) => { b.dataset.nr = i; return [b.dataset.toggle || `${b.parentElement.dataset.control}=${b.dataset.value}`, !!b.dataset.toggle || !b.classList.contains("active")]; }));
       // Graphite and PS1 are nearly the same colour in the app too.
-      for (const [i, [label, use]] of buttons.entries()) { if (!use || /graphite|ps1/.test(label)) continue; await wear(); await page.locator(`[data-nr="${i}"]`).click(); pressed++; if ((await differ(base, await shot())) <= 25) out.push(`${mood}: ${label}`); }
+      for (const [i, [label, use]] of buttons.entries()) { if (!use || /graphite|ps1/.test(label)) continue; await wear(); await page.locator(`[data-nr="${i}"]`).click(); pressed++; if ((await differ(lab, base, await shot())) <= 25) out.push(`${mood}: ${label}`); }
     }
     return { note: `${pressed} presses`, problems: out };
   });
@@ -418,7 +494,7 @@ const calmJob = async () => {
   await calm.context().close();
 };
 const sizes = SIZES.map((size) => [size[0], () => sizeJob(size)]);
-const controls = [["phone-390", () => pressJob(SIZES[2])], ["laptop-1440", () => pressJob(SIZES[10])], ["phone-390x664", seeJob], ["keyboard", keyboardJob], ["phone settings", insideJob], ["reduced motion", calmJob], ["large text", bigTextJob], ...[["dusk", "midnight", "paper", "terminal"], ["fog", "arcade", "ember", "blank"]].map((m) => [`moods ${m[0]}`, () => deadJob(m)])];
+const controls = [["phone-390", () => pressJob(SIZES[2])], ["laptop-1440", () => pressJob(SIZES[10])], ["phone-390x664", seeJob], ["keyboard", keyboardJob], ["phone settings", insideJob], ...[SIZES[0], SIZES[2], SIZES[10]].map((size) => [`recents ${size[1]}`, () => recentsJob(size)]), ["reduced motion", calmJob], ["large text", bigTextJob], ...[["dusk", "midnight", "paper", "terminal"], ["fog", "arcade", "ember", "blank"]].map((m) => [`moods ${m[0]}`, () => deadJob(m)])];
 await together([...(runs("controls") ? controls : []), ...(runs("sizes") ? sizes : [])]);
 
 /* ---------- speed: one at a time, with nothing else running, or the numbers mean nothing ---------- */

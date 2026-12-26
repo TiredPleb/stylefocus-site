@@ -27,6 +27,14 @@ check("the controls follow the keyboard into another phone", $(".unit.selected")
 $('#phone-tabs [data-phone="minimal"]').click(); await wait(900);
 $("#shuffle").click(); await wait(900); check("the mood button dresses all three", ["ps2", "ps1", "matte"].every((t) => Object.values(phones).some((p) => p.state.theme === t)));
 phones.minimal.open("settings"); await wait(500); check("settings open inside the phone", !!$('[data-phone="minimal"] .p-sheet-root.open')); phones.minimal.go("home");
+{
+  phones.minimal.open("recents"); await wait(600);
+  const phone = phones.minimal.el, strip = $(".p-cards", phone), cards = all(".p-recent", strip), off = (c) => { const s = phone.getBoundingClientRect(), r = c.getBoundingClientRect(); return Math.round(r.left + r.width / 2 - s.left - s.width / 2); };
+  check("recent apps opens on the newest card", Math.abs(off(cards[0])) < 4, `${off(cards[0])}px off the middle`);
+  strip.scrollBy({ left: -cards[0].offsetWidth, behavior: "instant" }); await wait(500); check("an older card slides into the middle", Math.abs(off(cards[1])) < 4, `${off(cards[1])}px off`);
+  strip.scrollBy({ left: -9999, behavior: "instant" }); await wait(500); check("so does the oldest", Math.abs(off(cards.at(-1))) < 4, `${off(cards.at(-1))}px off`);
+  phones.minimal.go("home");
+}
 $("#does").scrollIntoView({ behavior: "instant" }); await wait(700); check("every tile is drawn", all(".tile").length > 0 && all(".tile").every((t) => $(".phone-screen", t)));
 $('[data-mood="terminal"]').click(); await wait(1300); check("a mood card goes on the chosen phone", phones.minimal.state.accent === "sage" && row.getBoundingClientRect().bottom > 0);
 check("no script errors", !__errors.length, __errors.join(" | "));

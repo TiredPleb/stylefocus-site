@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=112" />
-  <link rel="stylesheet" href="phone.css?v=112" />
+  <link rel="stylesheet" href="site.css?v=112b" />
+  <link rel="stylesheet" href="phone.css?v=112b" />
 </head>
 <body>
   <header>
@@ -63,6 +63,15 @@
             <button class="pill" type="button" data-phone="focus">Focus</button>
             <button class="pill" type="button" data-phone="home">Home</button>
             <button class="pill" type="button" data-phone="minimal">Minimal</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Screen</span>
+          <div class="pill-group" data-control="screen">
+            <button class="pill" type="button" data-value="left">Focus</button>
+            <button class="pill" type="button" data-value="home" aria-label="Main page" title="Main page">Main</button>
+            <button class="pill" type="button" data-value="drawer">All apps</button>
+            <button class="pill" type="button" data-value="lock" aria-label="Lock screen" title="Lock screen">Lock</button>
           </div>
         </div>
         <div class="control-row">
@@ -136,7 +145,7 @@
   </footer>
 
   <!-- Kept at the end without "defer": Safari runs deferred scripts before the stylesheets are in, and the phones need the real layout. -->
-  <script src="phone.js?v=112"></script>
-  <script src="site.js?v=112"></script>
+  <script src="phone.js?v=112b"></script>
+  <script src="site.js?v=112b"></script>
 </body>
 </html>
