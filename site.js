@@ -39,7 +39,9 @@
     const s = phones[selected].state;
     units.forEach((u) => u.classList.toggle("selected", u.dataset.phone === selected));
     tabs.forEach((b) => mark(b, b.dataset.phone === selected));
-    all("[data-control]").forEach((group) => all("button", group).forEach((b) => mark(b, s[group.dataset.control] === b.dataset.value)));
+    // A pause or Android's recent apps fills the phone: then it is on none of the four screens.
+    const away = ["gate", "locked", "recents"].includes(s.overlay);
+    all("[data-control]").forEach((group) => all("button", group).forEach((b) => mark(b, s[group.dataset.control] === b.dataset.value && !(away && group.dataset.control === "screen"))));
     all("[data-toggle]").forEach((b) => mark(b, !!s[b.dataset.toggle]));
     $('[data-control="accent"]').parentElement.classList.toggle("off", s.grayscale);
     // The page beside the main one is whichever of the two isn't the main page, as in the app.

@@ -38,9 +38,12 @@ h1 span { display: inline-block; }
 
 .phones { grid-area: phones; align-self: center; display: grid; grid-template-columns: repeat(3, minmax(0, 322px)); justify-content: end; gap: clamp(14px, 1.7vw, 26px); }
 .phone-host { position: relative; aspect-ratio: 322 / 660; }
-.unit { position: relative; --glow: #f97316; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.unit { position: relative; --glow: #f97316; --phone-shadow: 0 0 transparent; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .unit:nth-child(1) { animation-delay: 0.08s; }
 .unit:nth-child(3) { animation-delay: 0.16s; }
+/* The shadows lie under all three phones: a phone's own shadow would fall on its neighbour's screen. */
+.unit::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 322 / 660; border-radius: 13.7% / 6.7%; box-shadow: 0 30px 72px rgba(0, 0, 0, 0.85); }
+.unit .phone-host { z-index: 1; }
 /* Each phone lights the wall behind it in its own accent. */
 .unit::before { content: ""; position: absolute; inset: 6% -14% 18%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: 0.07; transition: opacity 0.4s ease; pointer-events: none; }
 .unit.selected::before { opacity: 0.2; }
@@ -109,7 +112,8 @@ footer { padding-top: 1.1rem; padding-bottom: calc(1.5rem + env(safe-area-inset-
   /* All three stay in sight: one in the middle, its neighbours peeking in from the sides. */
   .phones { --w: min(68vw, 300px, max(200px, 34svh)); display: flex; justify-content: flex-start; gap: 16px; margin: 0 calc(50% - 50vw); padding: 1rem calc(50vw - var(--w) / 2) 1.1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .phones::-webkit-scrollbar { display: none; }
-  .unit { flex: 0 0 var(--w); scroll-snap-align: center; --phone-shadow: 0 16px 34px rgba(0, 0, 0, 0.6); transition: opacity 0.3s ease; }
+  .unit { flex: 0 0 var(--w); scroll-snap-align: center; transition: opacity 0.3s ease; }
+  .unit::after { box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6); }
   .unit:not(.selected) { opacity: 0.55; cursor: pointer; }
   .unit:not(.selected) .phone-host { pointer-events: none; }
   .unit-name { display: none; }

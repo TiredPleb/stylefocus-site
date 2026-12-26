@@ -205,35 +205,45 @@
 
 /* ---------- Android's recent apps: its own colours whatever the theme is, over the background you chose ---------- */
 .phone-screen.recents { --p-bg: #000000; --p-fg: #f4f4f5; --p-muted: #e4e4e7; --p-accent: #ffffff; }
-.phone-screen.bg-default { background: radial-gradient(95% 44% at 92% 4%, #9cc0d2, transparent), radial-gradient(120% 52% at 0% 46%, #3f6f8c, transparent), radial-gradient(100% 46% at 88% 102%, #7f86b8, transparent), #1f3346; }
-.phone-screen.bg-custom { background: #2a1a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 638' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23241a4a'/%3E%3Cstop offset='.4' stop-color='%237b3f7d'/%3E%3Cstop offset='.66' stop-color='%23e0736b'/%3E%3Cstop offset='.82' stop-color='%23f9bd74'/%3E%3C/linearGradient%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23fff0c4' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23ffd08a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0h300v638H0z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='34' cy='34' r='1.3' opacity='.8'/%3E%3Ccircle cx='88' cy='66' r='1' opacity='.6'/%3E%3Ccircle cx='214' cy='78' r='1.2' opacity='.7'/%3E%3Ccircle cx='262' cy='30' r='1.5' opacity='.85'/%3E%3Ccircle cx='274' cy='132' r='1.1' opacity='.55'/%3E%3Ccircle cx='22' cy='112' r='1' opacity='.5'/%3E%3C/g%3E%3Ccircle cx='246' cy='486' r='92' fill='url(%23g)'/%3E%3Ccircle cx='246' cy='486' r='27' fill='%23ffeab8'/%3E%3Cpath fill='%238d4a7c' d='M0 530l44-34 40 26 52-44 58 50 40-24 66 40v94H0z'/%3E%3Cpath fill='%2354305f' d='M0 566l62-32 54 30 60-38 62 40 62-28v100H0z'/%3E%3Cpath fill='%232a1a3d' d='M0 604l74-28 70 24 78-30 78 26v42H0z'/%3E%3C/svg%3E") center / cover; }
+.phone-screen.bg-default { background: radial-gradient(95% 44% at 92% 4%, #9cc0d2, transparent), radial-gradient(120% 52% at 0% 46%, #3f6f8c, transparent), radial-gradient(100% 46% at 88% 102%, #507a8e, transparent), #1f3346; }
+/* The examples behind Custom: one quiet tint each, under a loose net that phone.js draws. */
+[data-net] { --n0: #1d1e20; --n1: #4a4c50; --n2: #303236; --tint: radial-gradient(110% 46% at 12% 6%, var(--n1), transparent), radial-gradient(100% 44% at 100% 62%, var(--n2), transparent), radial-gradient(90% 34% at 20% 104%, var(--n1), transparent); }
+[data-net="grey"] { --n0: #55575b; --n1: #7b7d81; --n2: #67696d; }
+[data-net="light"] { --n0: #cfd0d2; --n1: #f3f3f4; --n2: #e1e2e3; }
+[data-net="orange"] { --n0: #1f1713; --n1: #63402d; --n2: #3b281f; }
+[data-net="blue"] { --n0: #12191f; --n1: #36546a; --n2: #213442; }
+[data-net="green"] { --n0: #131916; --n1: #3c5749; --n2: #24342c; }
+.phone-screen.bg-custom { background: var(--net) center / cover no-repeat, var(--tint), var(--n0); }
+/* What lies straight on the light one turns dark; its focus ring shows on the dark cards too. */
+.phone-screen.bg-custom[data-net="light"] { --p-muted: #3f3f46; --p-accent: #2563eb; }
+.bg-custom[data-net="light"] .p-navbar { --p-fg: #18181b; }
 .p-recents { height: 100%; padding: calc(12 * var(--u)) 0 calc(18 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; animation: p-recents 0.24s cubic-bezier(0, 0, 0.2, 1); }
-.p-recents p { margin: auto; font-size: calc(13 * var(--u)); }
+.p-recents p { margin: auto; font-size: calc(13 * var(--u)); color: var(--p-muted); }
 @keyframes p-recents { from { transform: scale(1.1); opacity: 0; } }
 /* Right to left, so the newest app is in the middle and the older ones wait to its left, as on the phone. */
-.p-cards { direction: rtl; width: 100%; padding: calc(4 * var(--u)) 0 calc(30 * var(--u)); display: flex; gap: calc(14 * var(--u)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
+.p-cards { direction: rtl; width: 100%; padding: calc(4 * var(--u)) 0; display: flex; gap: calc(14 * var(--u)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; touch-action: pan-x pan-y; }
 .p-cards::before, .p-cards::after { content: ""; flex: 0 0 calc(43 * var(--u)); }
 .phone-screen .p-recent { direction: ltr; flex: 0 0 calc(186 * var(--u)); scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: calc(9 * var(--u)); border-radius: calc(18 * var(--u)); }
-.p-shot { width: 100%; height: calc(388 * var(--u)); padding: calc(15 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(9 * var(--u)); overflow: hidden; border-radius: calc(18 * var(--u)); background: #18191d; box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(0, 0, 0, 0.32); text-align: left; }
+.p-shot { --soft: color-mix(in srgb, var(--c) 28%, #34363c); border: 1px solid rgba(255, 255, 255, 0.08); width: 100%; height: calc(388 * var(--u)); padding: calc(15 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(9 * var(--u)); overflow: hidden; border-radius: calc(18 * var(--u)); background: #18191d; text-align: left; }
 .p-shot b { font-size: calc(13 * var(--u)); font-weight: 600; margin-bottom: calc(3 * var(--u)); }
 .p-shot i { display: block; flex-shrink: 0; height: calc(7 * var(--u)); border-radius: calc(4 * var(--u)); background: rgba(255, 255, 255, 0.16); }
-.p-shot .on { background: var(--c); }
+.p-shot .on { background: var(--soft); }
 .p-shot .tall { height: calc(38 * var(--u)); border-radius: calc(9 * var(--u)); }
 .p-shot .you, .p-shot .me { height: calc(27 * var(--u)); border-radius: calc(13 * var(--u)); }
-.p-shot .me { align-self: flex-end; background: var(--c); opacity: 0.75; }
+.p-shot .me { align-self: flex-end; background: var(--soft); }
 .p-sk-gap { height: calc(4 * var(--u)); }
 .p-sk-row { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(6 * var(--u)) 0; }
 .p-sk-row > i { width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: 50%; }
 .p-sk-row > span { flex: 1; display: grid; gap: calc(6 * var(--u)); }
 .p-sk-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(8 * var(--u)); }
 .p-sk-days i { height: auto; aspect-ratio: 1; border-radius: 50%; }
-.p-sk-art { flex-shrink: 0; aspect-ratio: 1; margin-bottom: calc(5 * var(--u)); border-radius: calc(12 * var(--u)); background: radial-gradient(90% 90% at 82% 14%, rgba(255, 255, 255, 0.55), transparent 60%), radial-gradient(120% 90% at 10% 100%, rgba(0, 0, 0, 0.55), transparent 70%), var(--c); }
+.p-sk-art { flex-shrink: 0; aspect-ratio: 1; margin-bottom: calc(5 * var(--u)); border-radius: calc(12 * var(--u)); background: radial-gradient(90% 90% at 82% 14%, rgba(255, 255, 255, 0.16), transparent 60%), radial-gradient(120% 90% at 10% 100%, rgba(0, 0, 0, 0.4), transparent 70%), var(--soft); }
 .p-sk-art.wide { aspect-ratio: 3 / 2; }
-.p-shot .p-sk-played { background: linear-gradient(90deg, var(--c) 38%, rgba(255, 255, 255, 0.16) 0); height: calc(4 * var(--u)); }
+.p-shot .p-sk-played { background: linear-gradient(90deg, #d4d4d8 38%, rgba(255, 255, 255, 0.16) 0); height: calc(4 * var(--u)); }
 .p-sk-keys { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); padding-top: calc(6 * var(--u)); }
 .p-sk-keys i { width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: 50%; }
 .p-shot .p-sk-keys i:nth-child(2) { width: calc(38 * var(--u)); height: calc(38 * var(--u)); background: linear-gradient(90deg, transparent 38%, #18191d 0 45%, transparent 0 55%, #18191d 0 62%, transparent 0) center / 100% 34% no-repeat #f4f4f5; }
-.phone-screen .p-close-all { min-height: calc(34 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(99 * var(--u)); background: rgba(40, 42, 50, 0.62); font-size: calc(12.5 * var(--u)); font-weight: 500; }
+.phone-screen .p-close-all { min-height: calc(34 * var(--u)); padding: 0 calc(20 * var(--u)); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: calc(99 * var(--u)); background: rgba(24, 25, 29, 0.78); font-size: calc(12.5 * var(--u)); font-weight: 500; }
 
 /* ---------- sheets: they slide inside the launcher, 260 ms up and 180 ms down, and the page behind stays put ---------- */
 .p-sheet-root { position: absolute; inset: 0; z-index: 35; overflow: hidden; }
@@ -271,6 +281,12 @@
 .p-sec-cap { font-size: calc(9.5 * var(--u)); line-height: 1.3; letter-spacing: 0.07em; color: var(--p-muted); text-transform: uppercase; margin-bottom: calc(5 * var(--u)); }
 .p-hint { font-size: calc(10.5 * var(--u)); line-height: 1.35; color: var(--p-muted); }
 .p-opts + .p-hint, .p-pair + .p-hint, .p-switch-row + .p-hint { margin-top: calc(5 * var(--u)); }
+.p-nets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(5 * var(--u)); margin-top: calc(6 * var(--u)); }
+.p-nets + .p-hint { margin-top: calc(6 * var(--u)); }
+.phone-screen .p-net { height: calc(32 * var(--u)); overflow: hidden; border: 1px solid var(--p-border); border-radius: calc(8 * var(--u)); background: var(--tint), var(--n0); color: #ffffff; }
+.phone-screen .p-net[data-net="light"] { color: #000000; }
+.phone-screen .p-net.active { border: calc(2.5 * var(--u)) solid var(--p-accent); }
+.phone-screen .p-net svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-opacity: 0.3; stroke-width: 0.9; }
 .p-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(9 * var(--u)); }
 .p-pair.mid { align-items: center; }
 .p-pair.mid .p-sec-cap { margin: 0; }
@@ -315,4 +331,4 @@
 .p-toast.on { opacity: 1; transform: translate(-50%, 0); }
 @keyframes p-turn { from { transform: translateX(var(--from)); opacity: 0; } }
 .p-turn { animation: p-turn 0.24s cubic-bezier(0, 0, 0.2, 1); }
-@media (prefers-reduced-motion: reduce) { .phone-chassis *, .phone-chassis *::before, .phone-chassis *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .phone-chassis *, .phone-chassis *::before, .phone-chassis *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

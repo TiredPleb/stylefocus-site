@@ -37,6 +37,13 @@ window.createPhone = (() => {
     player: `<span class="p-sk-art"></span>${bars(66, 40)}<span class="p-sk-gap"></span><i class="p-sk-played"></i><span class="p-sk-keys"><i></i><i></i><i></i></span>`,
     feed: `<span class="p-sk-art wide"></span>${bars(82, 54)}<span class="p-sk-gap"></span><span class="p-sk-art wide"></span>${bars(70)}`,
   };
+  // On a phone, Custom is your own photo. These examples stand in for it: a loose net over one quiet tint (the tints are in phone.css).
+  const NETS = [["dark", "Dark"], ["grey", "Grey"], ["light", "Light"], ["orange", "Orange"], ["blue", "Blue"], ["green", "Green"]];
+  function net(ink) {
+    const at = (u, v) => [300 * u + 20 * Math.sin(5.2 * v + 2.4 * u) + 8 * Math.sin(11 * v + 1), 638 * v + 24 * Math.sin(4.1 * u + 3.1 * v + 0.8) + 8 * Math.sin(9 * u + 2)].map((n) => n.toFixed(1)).join(" ");
+    const lines = (n, point) => Array.from({ length: n + 5 }, (_, i) => `M${Array.from({ length: 32 }, (_, k) => point((i - 2) / n, (k - 3) / 25)).join("L")}`).join("");
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 638" preserveAspectRatio="xMidYMid slice"><path d="${lines(11, at)}${lines(23, (v, u) => at(u, v))}" fill="none" stroke="${ink}" stroke-opacity=".13" stroke-width=".8"/></svg>`)}")`;
+  }
   const ALL_APPS = Object.keys(APPS).sort((a, b) => a.localeCompare(b));
   const GRID_APPS = ["Phone", "Messages", "WhatsApp", "Gmail", "Calendar", "Notes", "Camera", "Spotify", "Focus Timer", "Weather", "Calculator", "Soundscape", "Instagram", "X", "YouTube"];
   const USED = { WhatsApp: 14, Notes: 11, Messages: 8, Gmail: 6, Calendar: 2 };
@@ -59,7 +66,7 @@ window.createPhone = (() => {
     theme: "obsidian", matteBlack: false, accent: "orange", typo: "clean", grayscale: false, homeScale: 100, drawerScale: 100,
     mode: "minimal", mainPage: "style", showIcons: true, showLabels: true, showSettingsWheel: true, alignment: "left",
     clockStyle: "editorial", use24Hour: false, showTime: true, showDate: true, showTemp: true, batteryDisplay: "normal", battery: 76,
-    showDock: true, dockLeft: "Phone", dockRight: "Camera", recentsBg: "default", recent: ["Spotify", "WhatsApp", "Calendar", "Notes"], showScreenTime: false, showAppUsage: false,
+    showDock: true, dockLeft: "Phone", dockRight: "Camera", recentsBg: "default", recentsNet: "dark", recent: ["Spotify", "WhatsApp", "Calendar", "Notes"], showScreenTime: false, showAppUsage: false,
     pinned: ["WhatsApp", "Calendar", "Notes", "Messages", "Gmail", "Spotify"], hidden: [], delays: { Instagram: 30, X: 30, YouTube: 30, WhatsApp: 5 },
     intention: "Finish deep work before checking feeds",
     focusAppsOn: true, focusApps: ["WhatsApp", "Calendar", "", ""], widgets: ["intentions", "scratchpad"],
@@ -241,6 +248,7 @@ window.createPhone = (() => {
     const sw = (key, label, disabled) => `<button class="p-switch-row" type="button" role="switch" aria-checked="${state[key]}" ${disabled ? "disabled" : ""} data-do="flip" data-a="${key}"><span>${label}</span><span class="p-switch ${state[key] ? "on" : ""}"></span></button>`;
     const picker = (id, title, value) => `<button class="p-pick" type="button" aria-haspopup="menu" data-do="picker" data-a="${id}"><small>${title}</small><span>${esc(value)}</span></button>`;
     const slider = (key, label) => `<label class="p-slide"><span>${label} · ${state[key]}%</span><input type="range" min="80" max="130" step="5" value="${state[key]}" style="--at:${(state[key] - 80) * 2}%" data-in="${key}" data-label="${label}" /></label>`;
+    const nets = () => `<div class="p-nets" role="group" aria-label="Example backgrounds">${NETS.map(([id, label]) => `<button class="p-net ${state.recentsNet === id ? "active" : ""}" type="button" aria-label="${label}" aria-pressed="${state.recentsNet === id}" data-net="${id}" data-do="pick" data-a="recentsNet" data-b="${id}"><svg viewBox="0 0 44 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-2 9q12-7 24-1t24-2M-2 21q12-7 24 0t24-3M9-2q-5 16 2 34M23-2q-6 17 1 34M37-2q-5 15 1 34"/></svg></button>`).join("")}</div>`;
     const CLOCKS = [["editorial", "Editorial"], ["split", "Split"], ["words", "Words"]];
     const tabs = {
       layout: () => `<div><div class="p-pair"><div>${cap("Main Page")}${chips("mainPage", [["style", "Style"], ["focus", "Focus"]])}</div><div>${cap("Launcher Mode")}${chips("mode", [["minimal", "Minimal"], ["normal", "Normal"]])}</div></div>${hint("Your home screen. The other page sits to its left.")}</div>
@@ -248,7 +256,7 @@ window.createPhone = (() => {
         <div>${cap("Text Size")}<div class="p-pair">${slider("homeScale", "Home")}${slider("drawerScale", "App List")}</div></div>
         <div class="p-pair mid">${cap("Minimal List Alignment")}<div>${chips("alignment", [["left", "Left"], ["center", "Center"]])}</div></div>
         <div>${cap("Dock &amp; Recents")}<div class="p-three">${sw("showDock", "Bottom Dock")}${state.showDock ? picker("dockLeft", "Left", state.dockLeft) + picker("dockRight", "Right", state.dockRight) : ""}</div></div>
-        <div>${cap("Recents Background")}${chips("recentsBg", [["default", "Default"], ["black", "Black"], ["custom", "Custom"]])}${hint(`${state.recentsBg === "custom" ? "On your phone you pick a photo." : "Behind Android's recent apps."} Tap <span role="img" aria-label="the Recent apps button">|||</span> ${state.recentsBg === "custom" ? "for an example" : "to see it"}.`)}</div>`,
+        <div>${cap("Recents Background")}${chips("recentsBg", [["default", "Default"], ["black", "Black"], ["custom", "Custom"]])}${state.recentsBg === "custom" ? nets() : ""}${hint(`${state.recentsBg === "custom" ? "On your phone you pick a photo. These are examples: tap" : "Behind Android's recent apps. Tap"} <span role="img" aria-label="the Recent apps button">|||</span> to see ${state.recentsBg === "custom" ? "one" : "it"}.`)}</div>`,
       display() {
         const element = (key, label) => chip(label, state[key], `data-do="flip" data-a="${key}"`);
         return `<div class="p-pair"><div>${cap("Surface Theme")}${chips("theme", [["obsidian", "Obsidian"], ["graphite", "Graphite"], ["matte", "Matte"], ["ps2", "PS2"], ["ps1", "PS1"]], [2, 3])}</div><div>${cap("Text Style")}${chips("typo", [["clean", "Clean"], ["readable", "Readable"], ["retro", "Retro DOS"], ["bold", "Bold"]], [2, 2])}</div></div>
@@ -352,6 +360,7 @@ window.createPhone = (() => {
       const active = document.activeElement, held = live && chassis.contains(active) && { same: same(active), sheet: active.closest(".p-sheet-root")?.dataset.kind };
       Object.assign(screen.dataset, { theme: state.theme === "matte" && state.matteBlack ? "paper" : state.theme, accent: state.accent, typo: state.typo });
       screen.className = `phone-screen${overlay === "recents" ? ` recents bg-${state.recentsBg}` : eInk() ? " eink" : ""}${overlay === "focus" || overlay === "menu" ? " dimmed" : ""}${isLock ? " locked" : ""}`;
+      if (overlay === "recents" && state.recentsBg === "custom") { screen.dataset.net = state.recentsNet; screen.style.setProperty("--net", net(state.recentsNet === "light" ? "#000" : "#fff")); } else delete screen.dataset.net;
       screen.style.setProperty("--p-scale", state.homeScale / 100); screen.style.setProperty("--p-drawer-scale", state.drawerScale / 100);
       host.dataset.swipe = state.swipe ? "on" : "off";
       if (live) chassis.setAttribute("aria-label", `${state.label}: live StyleFocus preview`);
@@ -508,6 +517,8 @@ window.createPhone = (() => {
           screen.style.setProperty(key === "homeScale" ? "--p-scale" : "--p-drawer-scale", el.value / 100);
         }
       });
+      // A card reached by keyboard slides to the middle: browsers leave one alone as soon as its edge is in sight.
+      screen.addEventListener("focusin", (e) => { if (!e.target.matches(".p-recent:focus-visible")) return; const card = e.target.getBoundingClientRect(), strip = viewport.getBoundingClientRect(); e.target.parentElement.scrollBy({ left: card.left + card.width / 2 - strip.left - strip.width / 2 }); });
       const doneEditing = () => { if (state.editing) { state.editing = false; render(); } };
       screen.addEventListener("focusout", (e) => { if (state.editing && e.target.matches("input.p-note")) setTimeout(doneEditing); });
       screen.addEventListener("keydown", (e) => { if (state.editing && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); e.stopPropagation(); return doneEditing(); } if (e.key === "Escape" && (state.overlay || state.taskMenu !== null)) { e.stopPropagation(); back(); } });
@@ -528,7 +539,8 @@ window.createPhone = (() => {
         if (handle) { pull = { y: e.clientY, by: 0, sheet: handle.parentElement }; handle.setPointerCapture(e.pointerId); return; }
         const app = e.target.closest("[data-app]"), task = e.target.closest(".p-task");
         if (app || task) press = { x: e.clientX, y: e.clientY, timer: setTimeout(() => { press = start = null; dragged = true; app ? open("menu", app.dataset.app) : removeTask(+task.dataset.a); }, app ? 450 : 550) };
-        if ((!state.overlay || (state.overlay === "recents" && e.pointerType === "mouse")) && viewport.contains(e.target) && !(e.pointerType === "mouse" && e.target.closest("input,textarea"))) start = { x: e.clientX, y: e.clientY };
+        // Fingers slide the recent-apps cards by themselves; a mouse needs help.
+        if ((!state.overlay || (e.pointerType === "mouse" && e.target.closest(".p-cards"))) && viewport.contains(e.target) && !(e.pointerType === "mouse" && e.target.closest("input,textarea"))) start = { x: e.clientX, y: e.clientY };
       });
       screen.addEventListener("pointermove", (e) => {
         if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) endPress();
@@ -546,8 +558,13 @@ window.createPhone = (() => {
         if (!start) return;
         const dx = e.clientX - start.x, dy = e.clientY - start.y, far = screen.clientWidth * 0.17; start = null;
         if (state.screen === "lock") { if (dy < -far && Math.abs(dy) > Math.abs(dx)) { dragged = true; settle(); acts.home(); } return; }
-        if (state.overlay) { if (Math.abs(dx) > far) { dragged = true; settle(); $(".p-cards")?.scrollBy({ left: -Math.sign(dx) * $(".p-recent").offsetWidth, behavior: "smooth" }); } return; }
-        if (!state.swipe || Math.abs(dx) < far || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        const sideways = Math.abs(dx) >= far && Math.abs(dx) >= Math.abs(dy) * 1.4;
+        if (state.overlay) {
+          if (Math.hypot(dx, dy) > 9) { dragged = true; settle(); } // a drag never opens the card
+          if (sideways) $(".p-cards")?.scrollBy({ left: -Math.sign(dx) * $(".p-recent").offsetWidth });
+          return;
+        }
+        if (!state.swipe || !sideways) return;
         const next = PAGES[PAGES.indexOf(state.screen) + (dx < 0 ? 1 : -1)];
         if (next) { dragged = true; settle(); go(next); }
       };
@@ -576,7 +593,7 @@ window.createPhone = (() => {
         if ("focusLeft" in patch) beginFocus(state.focusLeft);
         if (home) { closeAll(); state.screen = "home"; }
         // A new look can't be seen on Android's own screen, so that one makes way.
-        else if (state.overlay === "recents" && !("recentsBg" in patch)) closeAll();
+        else if (state.overlay === "recents" && !("recentsBg" in patch || "recentsNet" in patch)) closeAll();
         render(home);
         return phone;
       },
